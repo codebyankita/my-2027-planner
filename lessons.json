@@ -1,0 +1,394 @@
+[
+{
+"skill": "Experience: have, not am having",
+"rule": "Use \"have\" for experience, time and ownership.",
+"wrong": "I am having six years of experience.",
+"right": "I have six years of experience.",
+"leader": "I have six years in software, and I lead a blockchain and AI team.",
+"leader_tip": "Say the number once, then say what you lead.",
+"task": "Introduce yourself to a CEO in 60 seconds.",
+"starters": [
+"I lead...",
+"My focus is...",
+"Right now, the problem I care about is..."
+]
+},
+{
+"skill": "For and since",
+"rule": "Use have been + ing for something that started in the past and still continues. For = length of time. Since = start point.",
+"wrong": "I am working here since two years.",
+"right": "I have been working here for two years.",
+"leader": "I have been leading this team since 2023, and we have grown a lot since then.",
+"leader_tip": "This tense shows a leader's track record.",
+"task": "Tell a CTO what you have been working on this year.",
+"starters": [
+"I have been working on...",
+"Since January, we have...",
+"The biggest change has been..."
+]
+},
+{
+"skill": "Finished time needs the past tense",
+"rule": "With yesterday, last week or in 2024, use the simple past.",
+"wrong": "We have launched it last month.",
+"right": "We launched it last month.",
+"leader": "We launched it last month, and we learned one important lesson.",
+"leader_tip": "Give the result, then the lesson.",
+"task": "Tell a founder about something your team finished.",
+"starters": [
+"Last month, we...",
+"The result was...",
+"What I learned was..."
+]
+},
+{
+"skill": "He, she, it: add s",
+"rule": "In the present tense, one person or one thing takes a verb with s.",
+"wrong": "The system check every request.",
+"right": "The system checks every request.",
+"leader": "The system checks every request, so one mistake doesn't become a big loss.",
+"leader_tip": "Connect the technical fact to a business result.",
+"task": "Explain how one system works to a CEO.",
+"starters": [
+"The system does three things.",
+"First, it...",
+"That matters because..."
+]
+},
+{
+"skill": "Did + base verb",
+"rule": "After did or didn't, use the basic verb: go, find, know.",
+"wrong": "We didn't found the cause.",
+"right": "We didn't find the cause.",
+"leader": "We didn't find the cause on day one, so we changed our approach.",
+"leader_tip": "Leaders describe a problem and the next action together.",
+"task": "Describe a technical problem and how you handled it.",
+"starters": [
+"The problem was...",
+"At first, we didn't...",
+"So we decided to..."
+]
+},
+{
+"skill": "Discuss, not discuss about",
+"rule": "Discuss, explain and mention don't need \"about\".",
+"wrong": "Let's discuss about the risk.",
+"right": "Let's discuss the risk.",
+"leader": "Let's discuss the risk first, then the timeline.",
+"leader_tip": "Give the order of the conversation. It shows control.",
+"task": "Open a meeting in 45 seconds.",
+"starters": [
+"Thank you for joining.",
+"Today we need to decide...",
+"Let's start with..."
+]
+},
+{
+"skill": "A, an and the",
+"rule": "Use a or an the first time. Use the when both people know which one you mean.",
+"wrong": "We found bug in payment system.",
+"right": "We found a bug in the payment system.",
+"leader": "We found a bug in the payment system. The bug is fixed, and no money was lost.",
+"leader_tip": "Answer the CEO's real question: is it safe now?",
+"task": "Give a short incident update to a CEO.",
+"starters": [
+"We found a...",
+"The impact was...",
+"Here is what we have done."
+]
+},
+{
+"skill": "Answer first",
+"rule": "Start with your answer. Then give one reason and one example.",
+"wrong": "So basically there are many things and it depends.",
+"right": "Yes, with one condition.",
+"leader": "My recommendation is yes, with one condition: we test it with a small group first.",
+"leader_tip": "Busy leaders want the answer in the first sentence.",
+"task": "A CEO asks: should we use AI agents in our product? Answer in 45 seconds.",
+"starters": [
+"My recommendation is...",
+"The main reason is...",
+"For example,..."
+]
+},
+{
+"skill": "If: the real future",
+"rule": "If + present tense, then will.",
+"wrong": "If we will wait, the cost will increase.",
+"right": "If we wait, the cost will increase.",
+"leader": "If we wait six months, the change will cost more and take longer.",
+"leader_tip": "Use this to explain risk without sounding afraid.",
+"task": "Explain what happens if a company delays a security upgrade.",
+"starters": [
+"If we do nothing,...",
+"If we start now,...",
+"So I suggest..."
+]
+},
+{
+"skill": "If: the imagined case",
+"rule": "If + past tense, then would.",
+"wrong": "If I will be the CTO, I will change this.",
+"right": "If I were the CTO, I would change this.",
+"leader": "If I were in your position, I would fix the security gap first.",
+"leader_tip": "This sounds confident and polite at the same time.",
+"task": "Give a founder advice about one technology choice.",
+"starters": [
+"If I were in your position,...",
+"I would start with...",
+"The trade-off is..."
+]
+},
+{
+"skill": "Disagree politely",
+"rule": "Use \"I see it differently\" and then give a reason.",
+"wrong": "No, you are wrong.",
+"right": "I see it a bit differently.",
+"leader": "I see it a bit differently. The speed is good, but the security risk is still open.",
+"leader_tip": "Accept one point, then add your concern.",
+"task": "A CTO wants to launch without a security review. Disagree politely.",
+"starters": [
+"I understand why...",
+"I see it a bit differently.",
+"Could we..."
+]
+},
+{
+"skill": "One thing, many things",
+"rule": "Use many for things you count and much for things you can't count. Information, advice, software and research have no s.",
+"wrong": "We got many informations and advices.",
+"right": "We got a lot of information and advice.",
+"leader": "We have enough information to decide today.",
+"leader_tip": "Short sentences sound stronger.",
+"task": "Tell a manager what information you need to make a decision.",
+"starters": [
+"Before we decide, I need...",
+"We already know...",
+"What is missing is..."
+]
+},
+{
+"skill": "In, on and at",
+"rule": "In a month or year, on a day, at a time.",
+"wrong": "The meeting is in Monday on 3 pm.",
+"right": "The meeting is on Monday at 3 pm.",
+"leader": "We'll decide on Monday, and we'll start in January.",
+"leader_tip": "Clear dates build trust.",
+"task": "Explain a project plan with three dates.",
+"starters": [
+"In January, we will...",
+"On Monday,...",
+"By the end of March,..."
+]
+},
+{
+"skill": "Better, not more better",
+"rule": "Short words take -er. Long words take more. Never use both.",
+"wrong": "This design is more better.",
+"right": "This design is better.",
+"leader": "This design is simpler, safer and cheaper to run.",
+"leader_tip": "Three short words are easy to remember.",
+"task": "Compare two technical options for a CEO.",
+"starters": [
+"Option A is...",
+"Option B is safer, but...",
+"I would choose..."
+]
+},
+{
+"skill": "Buy time calmly",
+"rule": "When you need a moment, use one full sentence, then pause.",
+"wrong": "Umm, actually, like, basically...",
+"right": "That's a good question. Let me think for a second.",
+"leader": "That's a good question. There are two parts to it.",
+"leader_tip": "A quiet pause sounds more senior than filler words.",
+"task": "Someone asks a question you didn't expect. Answer in 45 seconds.",
+"starters": [
+"That's a good question.",
+"There are two parts to it.",
+"The first is..."
+]
+},
+{
+"skill": "I don't know, but",
+"rule": "It is fine not to know. Say what you will do next.",
+"wrong": "I am not knowing this.",
+"right": "I don't know that yet.",
+"leader": "I don't have that number yet. I'll check it and send it to you today.",
+"leader_tip": "Honesty with a deadline builds more trust than guessing.",
+"task": "A CEO asks for a number you don't have. Reply well.",
+"starters": [
+"I don't have that number yet.",
+"What I can tell you is...",
+"I'll send it by..."
+]
+},
+{
+"skill": "Who does the action",
+"rule": "Leaders say who does what. Use I or we + verb.",
+"wrong": "It was being done by the team side.",
+"right": "The team did it.",
+"leader": "My team built it, and I was responsible for the design decisions.",
+"leader_tip": "Give credit to the team, then state your own role.",
+"task": "Describe a team result and your own part in it.",
+"starters": [
+"The team built...",
+"I was responsible for...",
+"The outcome was..."
+]
+},
+{
+"skill": "Can, could and would",
+"rule": "After can, could, would and should, use the basic verb without to.",
+"wrong": "Can you to send me the report?",
+"right": "Could you send me the report?",
+"leader": "Could you send me the report by Thursday? I need it for the board update.",
+"leader_tip": "Add the date and the reason to every request.",
+"task": "Ask a colleague for something important.",
+"starters": [
+"Could you...",
+"I need it by...",
+"It will help us..."
+]
+},
+{
+"skill": "Used to and am used to",
+"rule": "Used to = past habit. Am used to + ing = it is normal for me now.",
+"wrong": "I am used to work with global teams.",
+"right": "I am used to working with global teams.",
+"leader": "I'm used to working with global teams, so I write decisions down clearly.",
+"leader_tip": "Connect a strength to a useful behaviour.",
+"task": "Tell a CTO how you work with a remote team.",
+"starters": [
+"I'm used to...",
+"What works well is...",
+"To avoid confusion, I..."
+]
+},
+{
+"skill": "Explain it simply",
+"rule": "Say what it is, compare it with something familiar, then say why it matters.",
+"wrong": "It is a very complex thing technically.",
+"right": "It works like a digital ID card.",
+"leader": "Think of it as a digital ID card for an AI agent. It shows who the agent works for.",
+"leader_tip": "If a CEO can repeat it, you explained it well.",
+"task": "Explain post-quantum security to a CEO with no technical words.",
+"starters": [
+"Think of it as...",
+"Today, the problem is...",
+"For the business, it means..."
+]
+},
+{
+"skill": "Suggest, recommend + ing",
+"rule": "After suggest and recommend, use verb + ing. Don't use to.",
+"wrong": "I suggest to start with a pilot.",
+"right": "I suggest starting with a pilot.",
+"leader": "I recommend starting with a small pilot and one clear success measure.",
+"leader_tip": "A pilot is easier for a CEO to approve.",
+"task": "Recommend one new idea to your company's CEO.",
+"starters": [
+"I recommend...",
+"We would measure...",
+"After four weeks, we could decide..."
+]
+},
+{
+"skill": "Give numbers clearly",
+"rule": "Say the number, compare it, then explain it.",
+"wrong": "It is reduced by 20 percentages.",
+"right": "It fell by 20 percent.",
+"leader": "Costs fell by 20 percent, mostly because we removed one step.",
+"leader_tip": "A number without a reason raises more questions.",
+"task": "Explain any number from today's news.",
+"starters": [
+"The number is...",
+"Compared with before,...",
+"The main reason is..."
+]
+},
+{
+"skill": "Questions in the right order",
+"rule": "Question word + do, does or is + person + verb.",
+"wrong": "What you think about this?",
+"right": "What do you think about this?",
+"leader": "What would need to be true for you to say yes?",
+"leader_tip": "One strong question can lead the whole meeting.",
+"task": "Ask a CEO three smart questions about their business.",
+"starters": [
+"What is the biggest...",
+"How do you decide...",
+"What would need to be true..."
+]
+},
+{
+"skill": "Interested and interesting",
+"rule": "Interested = how you feel. Interesting = the thing.",
+"wrong": "I am very interesting in your work.",
+"right": "I am very interested in your work.",
+"leader": "I'm interested in how your team tests AI agents before release.",
+"leader_tip": "Be specific. It shows you did your homework.",
+"task": "Meet a founder at an event and start the conversation.",
+"starters": [
+"I'm interested in how you...",
+"What made you choose...",
+"I work on..."
+]
+},
+{
+"skill": "Have to, must and should",
+"rule": "Must or have to = necessary. Should = good idea.",
+"wrong": "We should must to fix it.",
+"right": "We have to fix it.",
+"leader": "We have to fix this before launch. The second issue can wait.",
+"leader_tip": "Leaders separate what is urgent from what can wait.",
+"task": "Sort three problems into now, next and later.",
+"starters": [
+"We have to...",
+"We should...",
+"This can wait until..."
+]
+},
+{
+"skill": "Give bad news",
+"rule": "Say the news, the impact and the plan. In that order.",
+"wrong": "Actually there is some small issue happened.",
+"right": "There is a problem, and we have a plan.",
+"leader": "We will miss Friday's date by three days. Here is the plan to recover.",
+"leader_tip": "Don't hide the news in the middle.",
+"task": "Tell a CEO that a project is late.",
+"starters": [
+"We will miss...",
+"The impact is...",
+"Here is the plan."
+]
+},
+{
+"skill": "Tell a short story",
+"rule": "Use the past tense all the way: what happened, what you did, what changed.",
+"wrong": "Yesterday I go there and he tell me.",
+"right": "Yesterday I went there and he told me.",
+"leader": "We had one week, two engineers and a broken system. This is what we did.",
+"leader_tip": "Start with the difficult moment, not the background.",
+"task": "Tell a 90-second story about a hard moment at work.",
+"starters": [
+"We had...",
+"Then...",
+"In the end,..."
+]
+},
+{
+"skill": "End with a clear next step",
+"rule": "Finish with who, what and when.",
+"wrong": "So yeah, that's it from my side.",
+"right": "To close, here is the next step.",
+"leader": "To close: I'll send the plan today, and we'll decide on Monday.",
+"leader_tip": "People remember your last sentence.",
+"task": "Close a meeting in 30 seconds.",
+"starters": [
+"To close,...",
+"I'll...",
+"We'll decide..."
+]
+}
+]

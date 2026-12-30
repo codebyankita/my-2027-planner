@@ -1,0 +1,167 @@
+# Morning Brief settings. Change words, sources and numbers here. No code needed.
+# In word lists, * means "any ending": sanction* matches sanctions and sanctioned.
+
+reader_profile: A tech lead who wants only big news.
+
+timezone: Asia/Ho_Chi_Minh
+remember_days: 14           # do not show the same story again for this many days
+
+# Optional AI summaries. Used only if ANTHROPIC_API_KEY is set (this costs money).
+ai:
+  model: ""
+  model_family: haiku       # haiku = cheaper, sonnet = better writing
+
+# Never show headlines with these words, in any section.
+blocked:
+  - live updates
+  - live blog
+  - liveblog
+  - opinion
+  - editorial
+  - podcast
+  - quiz
+  - horoscope
+  - photos
+  - in pictures
+  - celebrity
+  - bollywood
+  - actor
+  - actress
+  - box office
+  - cricket
+  - football
+  - premier league
+  - ipl
+  - olympic*
+  - recipe*
+  - best deals
+  - deal alert
+  - discount*
+  - coupon*
+  - gift guide
+  - hands-on
+  - review
+  - how to watch
+  - slams
+  - slammed
+  - hits out
+  - lashes out
+  - war of words
+  - takes a dig
+  - mocks
+  - jibe
+
+sections:
+  - id: world
+    title: World politics
+    rule: >
+      Wars, treaties, sanctions, trade, energy and government decisions that affect several countries.
+      Not the internal politics of one country.
+    empty: No big world story passed the filter today.
+    max: 4
+    max_age_hours: 36
+    min_sources: 2            # reported by at least 2 news sites, with 1 big word...
+    min_big_shared: 1
+    min_big: 2                # ...or 2 big words in the headline
+    block: [democrats, republicans, gop, midterm*, primary race, by-election, scandal, resigns]
+    big: [war, invasion, invade*, strike, strikes, airstrike*, missile*, ceasefire, truce, peace deal, peace talks, nuclear,
+          sanction*, tariff*, trade deal, trade war, export control*, export ban, treaty, summit, "un", united nations,
+          security council, nato, "eu", brics, g7, g20, asean, opec, oil, energy crisis, hormuz, red sea, taiwan,
+          south china sea, blockade, troops, military, coup, emergency, evacuat*, border*, global, world, pandemic, outbreak,
+          china, russia, iran, ukraine, israel]
+    feeds:
+      - https://feeds.bbci.co.uk/news/world/rss.xml
+      - https://www.aljazeera.com/xml/rss/all.xml
+      - https://www.theguardian.com/world/rss
+      - https://e.vnexpress.net/rss/news.rss
+      - gnews("ceasefire OR sanctions OR tariffs OR summit world")
+      - gnews("export controls OR trade deal OR nuclear talks")
+
+  - id: tech
+    title: Big technology
+    rule: >
+      Major technology events anywhere in the world: AI, chips, robots, quantum, security, space,
+      blockchain protocols, and important technology laws. Not gadgets, small updates or token prices.
+    empty: No big technology story passed the filter today.
+    max: 4
+    max_age_hours: 48
+    min_sources: 2
+    min_big_shared: 1
+    min_big: 2
+    block: [price prediction, price analysis, rumor*, rumour*, leak suggests, tips, wallpaper*, earbuds, headphones,
+            tv deals, sale, laptop deals, "how to", etf inflows, memecoin*, airdrop*]
+    big: ["ai", artificial intelligence, openai, anthropic, deepmind, google, nvidia, tsmc, chip*, semiconductor*,
+          robot*, humanoid*, quantum, post-quantum, encryption, cryptograph*, breach*, hack*, cyberattack*, zero-day,
+          outage, spacex, nasa, isro, rocket*, satellite*, moon, fusion, breakthrough, first-ever, world's first, unveils,
+          launches, bans, ban, court, law, regulat*, ethereum, bitcoin, blockchain, open-source, supercomputer*, data center*,
+          data centre*, autonomous, self-driving]
+    feeds:
+      - https://feeds.bbci.co.uk/news/technology/rss.xml
+      - https://www.theguardian.com/technology/rss
+      - https://techcrunch.com/feed/
+      - https://feeds.arstechnica.com/arstechnica/index
+      - https://www.technologyreview.com/feed/
+      - https://www.bleepingcomputer.com/feed/
+      - https://www.therobotreport.com/feed/
+      - https://spacenews.com/feed/
+      - https://blog.ethereum.org/feed.xml
+      - gnews("artificial intelligence breakthrough OR regulation OR launch")
+      - gnews("quantum computing OR semiconductor OR humanoid robot")
+
+  - id: vietnam
+    title: "Vietnam: rules for foreigners"
+    rule: >
+      New or changed rules in Vietnam for foreigners: visa, e-visa, temporary residence, work permit, tax,
+      driving, property, banking and phone rules. Not tourism numbers, travel lists or crime stories.
+    empty: No new rule for foreigners passed the filter. Check the official pages below before any visa step.
+    max: 3
+    max_age_hours: 336        # 14 days, because rule changes are rare
+    min_sources: 1
+    min_big: 1
+    # The headline needs one word from each of these two lists.
+    must: [foreigner*, foreign national*, foreign worker*, foreign resident*, foreign investor*, foreign employee*, foreign driver*,
+           expat*, visa*, e-visa*, work permit*, residence card*, temporary residence, residency, golden visa, immigration, vneid]
+    must_also: [rule*, law*, decree*, regulation*, policy, policies, require*, mandatory, must, new, extend*, exempt*,
+                exemption*, amend*, change*, fee*, fine*, allow*, ban*, permit*, digital, "from january", propos*, approv*, deadline*, suspend*]
+    block: [arrested, prison, jailed, stabb*, murder, tourist arrivals, top destinations, itinerary, best time, thailand, thai, trump, "us", "u.s.", uk, europe*, china, chinese, hong kong, taiwan, uae, dubai, saudi, new zealand,
+            indonesia*, bali, malaysia*, singapore, japan, korea, us visa, u.s. visa, h-1b, schengen, australia*, canada]
+    feeds:
+      - https://e.vnexpress.net/rss/news.rss
+      - https://e.vnexpress.net/rss/travel.rss
+      - gnews("Vietnam foreigners new rules")
+      - gnews("Vietnam visa policy change")
+      - gnews("Vietnam work permit foreign workers decree")
+      - gnews("Vietnam temporary residence card foreigners")
+    links:
+      - { name: "Vietnam e-visa (official)", url: "https://evisa.gov.vn" }
+      - { name: "Vietnam immigration (official)", url: "https://immigration.gov.vn" }
+
+  - id: india
+    title: "India: big news"
+    rule: >
+      Big national news from India: major laws, economy, security, disasters, science, technology, foreign relations,
+      and passport or tax rules for Indians abroad. Never party-against-party politics.
+    empty: No big India story passed the filter today.
+    max: 3
+    max_age_hours: 48
+    min_sources: 2
+    min_big_shared: 1
+    min_big: 2
+    must: [india*, indian*, isro, rbi, delhi, mumbai, nri*, aadhaar, upi, supreme court, parliament, lok sabha, rupee, modi,
+           gujarat, bengaluru, meity]
+    block: [bjp, congress leader*, congress mp*, congress party, aap, tmc, dmk, aiadmk, shiv sena, ncp, rjd, jd(u), samajwadi,
+            bsp, opposition, rahul gandhi, kejriwal, mamata, poll, polls, seat-sharing, rally, mla*, by-election, by-poll,
+            allegation*, alleges, defect*, wedding, murder, arrested, rape, west indies, american indian, us congress]
+    big: [law, bill, act, supreme court, budget, gdp, rbi, interest rate*, rupee, tax, gst, income tax, trade deal, tariff*, trade, border*,
+          china, pakistan, military, missile*, security, attack*, blast, earthquake, cyclone, flood*, crash, disaster, emergency,
+          isro, space, satellite*, launch*, "ai", chip*, semiconductor*, nuclear, technology, digital, upi, aadhaar, passport*, visa*,
+          nri*, abroad, parliament, passes, passed, ban*, policy, national, first]
+    feeds:
+      - https://www.thehindu.com/news/national/feeder/default.rss
+      - https://indianexpress.com/section/india/feed/
+      - https://feeds.bbci.co.uk/news/world/asia/india/rss.xml
+      - https://timesofindia.indiatimes.com/rssfeedstopstories.cms
+      - gnews("India parliament OR supreme court OR RBI OR ISRO")
+      - gnews("Indian passport rules OR NRI tax rules")
+    links:
+      - { name: "Indian Embassy, Hanoi (official)", url: "https://www.indembassyhanoi.gov.in" }
