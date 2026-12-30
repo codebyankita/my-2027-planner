@@ -52,11 +52,11 @@ nav a.on{background:#fff;color:#221a2c}
 <header><div class="in">
   <h1>My 2027 Planner</h1>
   <p id="theme"></p>
-  <nav id="nav" aria-label="Planner pages"><a href="#today">Today</a><a href="#month">Month</a><a href="#year">Year</a><a href="#goals">Goals</a><a href="#report">Report</a><a href="#news">News</a><a href="#speak">Speak</a><a href="#plan">My plan</a></nav>
+  <nav id="nav" aria-label="Planner pages"><a href="#vision">Vision</a><a href="#today">Today</a><a href="#month">Month</a><a href="#year">Year</a><a href="#goals">Goals</a><a href="#report">Report</a><a href="#news">News</a><a href="#speak">English</a><a href="#lists">Lists</a><a href="#plan">My plan</a></nav>
   <p id="status" role="status">Loading your saved data...</p>
 </div></header>
 <main class="in">
-<div id="start" hidden><h3>Load your own plan</h3><p>Choose the file <b>my-private-plan.json</b> from your Mac. You do this once. After that your phone gets it too.</p><div class="f"><label for="planFile">My plan file</label><input id="planFile" type="file" accept=".json,application/json"></div></div>
+<div id="start" hidden><h3>Load my private files</h3><p id="startT"></p><div class="f"><label for="planFile">Choose one or both files</label><input id="planFile" type="file" multiple accept=".json,application/json"></div></div>
 
 <style>
 .dayhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding-block:22px 12px}
@@ -96,6 +96,46 @@ nav a.on{background:#fff;color:#221a2c}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.blk{grid-template-columns:62px minmax(0,1fr)}.blk .tm{font-size:15px}.blk .bt{grid-column:2/-1;padding:0 8px 8px 12px}.blk .bt button{flex:1}.blk .tm{grid-row:1/span 3}.blk select{margin-left:12px}.big{width:92px;height:92px}.big div{width:72px;height:72px}.big b{font-size:26px}}
 </style>
+<style>
+.hero{margin-top:22px;border-radius:20px;padding:clamp(22px,4vw,40px);background:var(--m);color:#fff}
+.hero p{font:800 clamp(26px,4.6vw,46px)/1.12 Gabarito,sans-serif;max-width:22ch;max-width:min(26ch,100%);text-wrap:balance}
+.hero small{display:block;font-size:16px;font-weight:600;margin-top:14px}
+.hero .row{margin-top:18px}.hero button{background:#fff;color:#221a2c}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.tile{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--c);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;margin:0;cursor:pointer}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile div{position:relative;padding:14px}.tile.pic div{background:linear-gradient(transparent,#000c 55%);padding-top:44px}
+.tile b{display:block;font:700 clamp(17px,2.2vw,24px)/1.1 Gabarito,sans-serif}.tile span{display:block;font-size:14px;line-height:1.3;margin-top:5px;font-weight:500}
+.tile input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.tile:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.tile button{position:absolute;z-index:1;top:8px;right:8px;padding:4px 12px;font-size:14px;background:#fff;color:#221a2c}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.steps div{background:var(--soft);border-radius:14px;padding:16px}.steps b{display:block;font:800 24px/1 Gabarito,sans-serif;margin-bottom:8px}.steps p+p{margin-top:8px}
+.steps .on{box-shadow:inset 0 0 0 3px var(--m)}
+.vals{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.vals span{background:var(--soft);border-radius:12px;padding:8px 14px;font-weight:600}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+.gl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 0;margin:0;font-weight:500;font-size:16px}.gl.done span{text-decoration:line-through;color:var(--mut)}
+.gl button{font-size:14px;padding:6px 10px}
+.wall{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}.wall canvas{width:100%;border-radius:22px;border:1px solid var(--line);display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}.tabs button[aria-pressed=true]{background:var(--m);color:#fff}
+.lf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.lf .wide{grid-column:1/-1}
+.li{border-top:1px solid var(--line);padding:14px 0}.li p{margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}.li .row{margin-top:8px}.li b,.li a{overflow-wrap:anywhere;color:inherit}
+.tag{display:inline-block;border-radius:8px;background:var(--soft);padding:2px 10px;font-size:14px;font-weight:600;margin-right:6px}
+@media(max-width:560px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.tile:nth-child(9){grid-column:1/-1;aspect-ratio:2}.lf{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:14px}}
+</style>
+<section class="view" id="v-vision">
+  <div class="hero"><p id="vSay"></p><small id="vLeft"></small><div class="row"><button id="vGo">Open my day</button></div></div>
+  <div id="vBody">
+  <h2>My vision board</h2><p class="note">Tap a tile to add your own picture. Only you can see it.</p><div class="board" id="board"></div>
+  <h2>My life in bigger steps</h2><div class="steps" id="vSteps"></div>
+  <h2>Phone wallpaper</h2><div class="wall"><canvas id="wc" width="1290" height="2796" aria-label="Wallpaper preview"></canvas><div><label for="wStyle">Style</label><select id="wStyle"><option value="colour">Colourful, with my pictures</option><option value="ivory">Ivory and simple</option><option value="gold">Dark and gold</option></select><div class="row f"><button class="main" id="wSave">Save wallpaper</button></div><p class="note f">On iPhone, choose Save Image. Then open it in Photos, press Share and choose Use as Wallpaper. The top is empty for the clock.</p></div></div>
+  <h2>What I live by</h2><div class="vals" id="vVals"></div>
+  <h2>My life goals</h2><p class="note" id="lgN"></p><div id="lgL" class="f"></div>
+  <h2>My 2027 goals</h2><p class="note" id="lgM"></p><div id="lgY" class="f"></div></div>
+</section>
+<section class="view" id="v-lists"><div class="tabs" id="lTabs"></div><h2 id="lTitle"></h2><p class="note" id="lNote"></p>
+  <form id="lForm"><div class="lf" id="lFields"></div><div class="row f"><button class="main" id="lAdd">Add</button><button type="button" id="lCancel" hidden>Cancel</button></div></form>
+  <div class="row f"><button id="lAsk" hidden>Copy my questions for Claude</button></div><div id="lItems" class="f"></div></section>
 <section class="view" id="v-today">
   <div class="dayhead"><div><h2 id="dTitle"></h2><p class="note" id="dFocus"></p></div>
     <div class="big" id="ring"><div><b id="ringN">0</b><small>of 100</small></div></div></div>
@@ -107,9 +147,9 @@ nav a.on{background:#fff;color:#221a2c}
     <div><div id="blocks"></div><button id="close" style="width:100%">Finish my day: mark the empty ones as not done</button></div>
     <div class="side">
       <div><h3>3 most important tasks</h3><div class="top3" id="top3">
-        <input type="checkbox" data-pt="0" aria-label="Task 1 done"><input id="p1" data-k="p1" aria-label="Task 1" placeholder="Most important">
-        <input type="checkbox" data-pt="1" aria-label="Task 2 done"><input id="p2" data-k="p2" aria-label="Task 2" placeholder="Second">
-        <input type="checkbox" data-pt="2" aria-label="Task 3 done"><input id="p3" data-k="p3" aria-label="Task 3" placeholder="Third"></div></div>
+        <input type="checkbox" data-pt="0" aria-label="Task 1 done"><input id="p1" data-k="p1" aria-label="Task 1" placeholder="Most important"><span></span><select id="r1" data-k="r1" aria-label="Task 1 moves this result"></select>
+        <input type="checkbox" data-pt="1" aria-label="Task 2 done"><input id="p2" data-k="p2" aria-label="Task 2" placeholder="Second"><span></span><select id="r2" data-k="r2" aria-label="Task 2 moves this result"></select>
+        <input type="checkbox" data-pt="2" aria-label="Task 3 done"><input id="p3" data-k="p3" aria-label="Task 3" placeholder="Third"><span></span><select id="r3" data-k="r3" aria-label="Task 3 moves this result"></select></div><div class="row f"><button id="carry">Bring my unfinished tasks</button></div></div>
       <div><h3 id="wTitle">Water</h3><div class="water" id="water"></div></div>
       <div class="two"><div><label for="sleep">Hours I slept</label><input id="sleep" type="number" step="0.5" min="0" max="24" inputmode="decimal" data-k="sleep"></div><div><label for="spend">Money I spent</label><input id="spend" type="number" min="0" inputmode="numeric" data-k="spend"></div></div>
       <div><h3>How I feel</h3><div class="moods" id="moods"></div></div>
@@ -167,16 +207,22 @@ nav a.on{background:#fff;color:#221a2c}
 </style>
 <section class="view" id="v-goals">
   <h2>My main results for 2027</h2><div class="res" id="res"></div>
+  <div id="qBox"></div>
   <h2>My year in numbers</h2><p class="note">These count by themselves from your daily ticks and from what you add under "Videos, posts and work".</p><div id="targets" class="f"></div>
   <h2>Steps with dates</h2><p class="note">Finish anything with a deadline at least one day early.</p><div id="miles" class="f"></div>
 </section>
 <section class="view" id="v-report">
+  <div class="dayhead"><div><h2 id="wkT"></h2><p class="note" id="wkN"></p></div><div class="row"><button id="wkP">Previous</button><button id="wkX">Next</button></div></div>
+  <div class="kpi" id="wkK"></div><div id="wkR" class="f"></div>
+  <div class="two f"><div><label for="wkA">What I finished</label><textarea id="wkA" data-wk="done"></textarea></div><div><label for="wkB">What stopped me</label><textarea id="wkB" data-wk="stop"></textarea></div></div>
+  <div class="f"><label for="wkC">My 3 priorities for next week</label><textarea id="wkC" data-wk="next"></textarea></div>
   <div class="dayhead"><div><h2 id="rTitle"></h2><p class="note" id="rNote"></p></div><div class="row"><button id="rPrev">Previous</button><button id="rNext">Next</button></div></div>
   <div class="kpi" id="kpi"></div><p class="say" id="say"></p>
   <h2>Score each day</h2><div class="bars" id="bars" role="img" aria-label="Score for each day of the month"></div><div class="bx"><span>1</span><span id="bEnd"></span></div>
   <h2>How regular I was</h2><div id="reg" class="f"></div>
   <h2>What I could not follow</h2><p class="note">Use this to change your timetable. Move it, make it shorter or remove it.</p><div id="miss" class="f"></div>
   <h2>Published and practised</h2><div id="pub" class="f"></div><div id="pubList" class="f"></div>
+  <h2>Which results moved this month</h2><div id="mvd" class="f"></div>
   <h2>My month review</h2><div class="two"><div><label for="rvGood">What worked</label><textarea id="rvGood" data-rv="good"></textarea></div><div><label for="rvBad">What did not work</label><textarea id="rvBad" data-rv="bad"></textarea></div></div><div class="f"><label for="rvNext">My one change for next month</label><input id="rvNext" data-rv="next"></div>
 </section>
 
@@ -185,15 +231,17 @@ nav a.on{background:#fff;color:#221a2c}
 @media(max-width:720px){.ed{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ed .wide{grid-column:1/-1}}
 </style>
 <section class="view" id="v-plan">
+  <h2>My files</h2><p class="note">The app reads a file once and fills your pages. It does not keep the file itself.</p><div id="files" class="f"></div>
+  <div class="f" style="max-width:460px"><label for="planFile2">Load a private file</label><input id="planFile2" type="file" multiple accept=".json,application/json"></div>
   <h2>My timetable</h2><p class="note">Change any time or activity. Days you already tracked keep their old timetable.</p>
   <div class="row f"><b>Move my whole day</b><button id="early">15 min earlier</button><button id="late">15 min later</button><span class="note" id="wakeAt"></span></div>
   <div class="row f"><select id="tpl" aria-label="Which timetable" style="max-width:380px"></select></div>
   <div id="editor" class="f"></div><div class="row f"><button id="addB">Add an activity</button><span class="note" id="total"></span></div>
   <h2>My yearly targets</h2><div id="tEdit" class="res"></div>
   <div class="two f" style="max-width:460px"><div><label for="waterT">Glasses of water a day</label><input id="waterT" type="number" min="1" max="16" inputmode="numeric"></div><div><label for="swDate">Second timetable starts</label><input id="swDate" type="date" min="2027-01-01" max="2027-12-31"></div></div>
-  <h2>How the score works</h2><p>Timetable: 70 points. Done gives full points, Half gives half, Not done gives none. Your 3 tasks: 10. Water: 10. Sleep of 7 to 9 hours: 10. Rest days don't count, so use them when you are sick, travelling or celebrating.</p>
+  <h2>How the score works</h2><p>Timetable: 55 points. Done gives full points, Half gives half, Not done gives none. Your 3 tasks: 25, because they move your goals. Water: 10. Sleep of 7 to 9 hours: 10. Rest days don't count, so use them when you are sick, travelling or celebrating.</p>
   <h2>Account</h2><p class="note">Your data is saved online and on this device.</p><div class="row f"><button id="out">Sign out on this device</button></div>
-  <h2>Backup</h2><p class="note">Copy your data once a month and paste it into a note.</p><div class="row f"><button id="copy">Copy my data</button></div>
+  <h2>Backup</h2><p class="note">Copy your data once a month and paste it into a note. Pictures are not in the copy.</p><div class="row f"><button id="copy">Copy my data</button></div>
   <div class="f"><label for="imp">Paste a backup here to restore it</label><textarea id="imp"></textarea></div><div class="row f"><button id="doImp">Restore</button></div>
 </section>
 <style>
@@ -203,8 +251,8 @@ nav a.on{background:#fff;color:#221a2c}
 .card .row button:not(.main),.card .item button{background:var(--bg)}
 .pick button{display:block;width:100%;text-align:left;margin-top:6px;background:var(--bg)}.pick .ok{background:#1e7d3c;color:#fff;opacity:1}.pick .no{background:#cc4125;color:#fff;opacity:1}
 </style>
-<section class="view" id="v-news"><h2>Big news</h2><p class="note" id="nWhen">Loading...</p><div id="newsBox"></div></section>
-<section class="view" id="v-speak"><h2>Speak like a leader</h2><div id="speakBox"><p class="note">Loading...</p></div></section>
+<section class="view" id="v-news"><h2>Big news</h2><p class="note" id="nWhen">Loading...</p><p class="f">Choose one story and say it aloud: <b>What happened? Why does it matter? What do I think?</b></p><div id="newsBox"></div></section>
+<section class="view" id="v-speak"><h2>English: my way to C1</h2><p class="note">About 25 minutes a day. A new skill every day, for 6 weeks. Then it starts again with your new mistakes.</p><div id="focusBox"></div><h2>Grammar and speaking for leaders</h2><div id="speakBox"><p class="note">Loading...</p></div><h2>My C1 check</h2><p class="note">On the last Sunday of each month, tick only what you can really do.</p><div id="canBox" class="f"></div><p class="f">Check your real level with a free test in January and again in June: <a href="https://www.efset.org/" target="_blank" rel="noopener">EF SET</a>.</p><details><summary>All my English videos</summary><div id="vidBox"></div></details></section>
 </main>
 <style>#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 10px 8px 16px;display:none;gap:12px;align-items:center;z-index:9;max-width:92vw}#toast.on{display:flex}#toast button{background:var(--bg);color:var(--ink)}</style>
 <div id="toast" role="status"><span id="tText"></span><button id="undo">Undo</button></div>
@@ -242,11 +290,12 @@ let cur=now()<'2027-01-01'?'2027-01-01':clampD(now()),mv=+cur.slice(5,7)-1,rm=mv
 const LS='planner2027';
 const saveL=()=>{try{localStorage.setItem(LS,JSON.stringify({plan,planAt,days,rv}))}catch{}};
 try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o){plan={...clone(DEF),...o.plan};planAt=o.planAt||0;days=o.days||{};rv=o.rv||{}}}catch{}
+let pics={};const PK='planner2027pics',saveP=()=>{try{localStorage.setItem(PK,JSON.stringify(pics))}catch{}};try{pics=JSON.parse(localStorage.getItem(PK)||'{}')||{}}catch{}
 const timers={},busy={},again={},dirty=new Set();
 function queue(id){dirty.add(id);saveL();$('status').textContent=col?'Saving...':'Saved on this device only';clearTimeout(timers[id]);timers[id]=setTimeout(()=>push(id),700)}
 async function push(id){
   if(!col||!ready)return;if(busy[id]){again[id]=1;return}busy[id]=1;dirty.delete(id);
-  const body=id==='plan2'?{plan,at:planAt}:id.startsWith('d-')?{day:days[id.slice(2)]}:{rv:rv[id.slice(2)]};
+  const body=id==='plan2'?{plan,at:planAt}:id.startsWith('v-')?{pic:pics[id.slice(2)]}:id.startsWith('d-')?{day:days[id.slice(2)]}:{rv:rv[id.slice(2)]};
   try{await col.doc(id).set(clone(body));if(!dirty.size)$('status').textContent='Saved to your account'}
   catch(e){dirty.add(id);$('status').textContent='Not saved to your account yet. It is kept on this device';clearTimeout(timers[id]);timers[id]=setTimeout(()=>push(id),20000)}
   busy[id]=0;if(again[id]){again[id]=0;push(id)}
@@ -264,8 +313,8 @@ const slept=s=>{const h=parseFloat(D(s).sleep);return h>=7&&h<=9};
 function score(s){
   const d=D(s);if(d.rest||!logged(s))return null;
   let a=0,w=0;for(const b of blocks(s)){if(skipped(d,b))continue;const k=(CAT[b.c]||CAT.plan)[2];w+=k;a+=k*val(d,b)}
-  let p=w?70*a/w:0;const f=filled(d);
-  if(f)p+=10*['p1','p2','p3'].filter((k,i)=>(d[k]||'').trim()&&d.pt&&d.pt[i]).length/f;
+  let p=w?55*a/w:0;const f=filled(d);
+  if(f)p+=25*['p1','p2','p3'].filter((k,i)=>(d[k]||'').trim()&&d.pt&&d.pt[i]).length/f;
   p+=10*Math.min(1,(d.water||0)/plan.water);
   const h=parseFloat(d.sleep);p+=slept(s)?10:h>=6&&h<=10?5:0;return Math.round(p)}
 const STEP=[[80,'#1e7d3c','80 to 100'],[60,'#5f7d0a','60 to 79'],[40,'#a86400','40 to 59'],[0,'#cc4125','Under 40']];
@@ -290,11 +339,12 @@ function today(){
   $('pick').value=cur;$('rest').setAttribute('aria-pressed',!!d.rest);$('rest').textContent=d.rest?'Rest day. Tap to undo':'Mark as rest day';
   const mon=addD(cur,-((w+6)%7));
   $('strip').innerHTML=Array.from({length:7},(_,i)=>{const s=addD(mon,i),v=score(s),ok=s>='2026-12-28'&&s<='2027-12-31';return `<button data-d="${s}" class="${s===cur?'cur':''}" style="${face(s)}" ${ok?'':'disabled'} aria-label="${DOW[(i+1)%7]} ${parse(s).getDate()}${v==null?'':', score '+v}">${DOW[(i+1)%7].slice(0,3)}<b>${parse(s).getDate()}</b></button>`}).join('');
-  $('dEvents').innerHTML=datesOf(cur).map(e=>`<p class="ev">${esc(e)}</p>`).join('');
+  $('dEvents').innerHTML=[...datesOf(cur),...due(cur)].map(e=>`<p class="ev">${esc(e)}</p>`).join('');
   const bl=[...blocks(cur)].sort((a,b)=>a.t<b.t?-1:1),nowM=cur===now()?new Date().getHours()*60+new Date().getMinutes():-1;
   let at=0,c='';for(const b of bl){const m=mins(b.t),e=Math.min(1440,m+b.m);if(m>at)c+=`<i style="flex:${m-at};background:#3a3266"></i>`;const st=Math.max(m,at);if(e>st)c+=`<i style="flex:${e-st};background:${(CAT[b.c]||CAT.plan)[1]}"></i>`;at=Math.max(at,e)}
   if(at<1440)c+=`<i style="flex:${1440-at};background:#3a3266"></i>`;$('clock').innerHTML=c;
   $('blocks').innerHTML=bl.map(b=>{const k=CAT[b.c]||CAT.plan,v=(d.t||{})[b.i]||0,m=mins(b.t),n=noteOf(b,w);return `<div class="blk ${nowM>=m&&nowM<m+b.m?'now':''}" style="--c:${k[1]}"><div class="tm">${T12(b.t)}<small>${AP(b.t)}</small></div><div class="tx"><b>${esc(b.n)}</b><span>${b.m} min${n?'. '+esc(n):''}</span></div><div class="bt"><button data-b="${esc(b.i)}" data-v="-1" aria-pressed="${v===-1}" aria-label="${esc(b.n)}: not done">Not done</button><button data-b="${esc(b.i)}" data-v=".5" aria-pressed="${v===.5}" aria-label="${esc(b.n)}: half done">Half</button><button data-b="${esc(b.i)}" data-v="1" aria-pressed="${v===1}" aria-label="${esc(b.n)}: done">Done</button></div>${v===-1?`<select data-y="${esc(b.i)}" aria-label="Why not done: ${esc(b.n)}">${WHY.map(x=>`<option value="${x[0]}" ${((d.y||{})[b.i]||'')===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>`:''}</div>`}).join('');
+  for(const i of [1,2,3])$('r'+i).innerHTML='<option value="">Which result does it move?</option>'+plan.res.map(x=>`<option value="${esc(x[0])}">${esc(x[1])}</option>`).join('');
   document.querySelectorAll('#v-today [data-k]').forEach(e=>{if(document.activeElement!==e)e.value=d[e.dataset.k]??''});
   document.querySelectorAll('[data-pt]').forEach(e=>e.checked=!!(d.pt&&d.pt[+e.dataset.pt]));
   const wn=d.water||0;$('wTitle').textContent=`Water: ${wn} of ${plan.water} glasses`;
@@ -311,6 +361,8 @@ $('blocks').onchange=e=>{const i=e.target.dataset.y;if(i==null)return;const d=E(
 $('close').onclick=()=>{const d=E(cur),s=cur,old=clone(d.t||{});d.t=d.t||{};let n=0;for(const b of blocks(s))if(!d.t[b.i]){d.t[b.i]=-1;n++}if(!n){toast('Every activity already has an answer');return}touch(s,1);today();toast(n+(n===1?' activity':' activities')+' marked not done',()=>{E(s).t=old;touch(s);route()})};
 $('v-today').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;E(cur)[k]=e.target.value;touch(cur,1);soft()});
 $('top3').addEventListener('change',e=>{const i=e.target.dataset.pt;if(i==null)return;const d=E(cur);d.pt=d.pt||[false,false,false];d.pt[+i]=e.target.checked;touch(cur,1);soft()});
+$('carry').onclick=()=>{const s=cur,d=E(s),old=clone(d);let n=0;for(let i=1;i<8&&!n;i++){const q=D(addD(s,-i));[0,1,2].forEach(j=>{const t=(q['p'+(j+1)]||'').trim();if(!t||q.pt&&q.pt[j]||[1,2,3].some(k=>d['p'+k]===t))return;const k=[1,2,3].find(k=>!(d['p'+k]||'').trim());if(k){d['p'+k]=t;d['r'+k]=q['r'+(j+1)]||'';n++}})}
+  if(!n){toast('No unfinished tasks from the last 7 days, or no empty place');return}touch(s,1);today();toast(n===1?'1 task moved here':n+' tasks moved here',()=>{days[s]=old;touch(s);route()})};
 $('water').onclick=e=>{const n=+e.target.dataset.w;if(!n)return;const d=E(cur);d.water=d.water===n?n-1:n;touch(cur,1);today();$('water').querySelector(`[data-w="${n}"]`)?.focus()};
 $('moods').onclick=e=>{const n=+e.target.dataset.m;if(!n)return;const d=E(cur);d.mood=d.mood===n?0:n;touch(cur);today();$('moods').querySelector(`[data-m="${n}"]`)?.focus()};
 $('rest').onclick=()=>{const d=E(cur);d.rest=!d.rest;touch(cur);today()};
@@ -340,12 +392,24 @@ function year(){
 // ---------- goals ----------
 function goals(){
   theme(+cur.slice(5,7)-1);$('res').innerHTML=plan.res.map(r=>`<div style="--c:${(CAT[r[0]]||CAT.plan)[1]}"><b>${esc(r[1])}</b>${esc(r[2])}</div>`).join('');
+  const qs=(plan.life||{}).quarters||[],qn=Math.floor((+cur.slice(5,7)-1)/3);$('qBox').innerHTML=qs.length?'<h2>One quarter at a time</h2><div class="steps">'+qs.map((q,i)=>`<div class="${i===qn?'on':''}"><b>${esc(q[0])}</b><p>${esc(q[1])}</p></div>`).join('')+'</div>':'';
   $('targets').innerHTML=TG.map(t=>{const n=count(t[0],'2027-01-01','2027-12-31'),g=plan.targets[t[0]]||0;return `<div class="tg" style="--c:${CAT[t[3]][1]}"><span>${t[1]}</span><div class="bar"><i style="width:${g?Math.min(100,n/g*100):0}%"></i></div><strong>${n} of ${g}</strong></div>`}).join('');
   $('miles').innerHTML=plan.miles.map(m=>{const k=m[0]+m[1].slice(0,12),d=parse(m[0]);return `<label class="ms ${plan.ms[k]?'done':''}"><input type="checkbox" data-ms="${esc(k)}" ${plan.ms[k]?'checked':''}><b>${d.getDate()} ${MON[d.getMonth()].slice(0,3)}</b><span>${esc(m[1])}</span></label>`}).join('');lock()}
 $('miles').onchange=e=>{const k=e.target.dataset.ms;if(!k)return;plan.ms[k]=e.target.checked;touchPlan();e.target.closest('.ms').classList.toggle('done',e.target.checked)};
 
 // ---------- report ----------
+let wk=null;const monday=s=>addD(s,-((parse(s).getDay()+6)%7));
+const moved=l=>plan.res.map(x=>({n:x[1],c:(CAT[x[0]]||CAT.plan)[1],v:l.reduce((a,s)=>a+[1,2,3].filter(i=>D(s)['r'+i]===x[0]&&(D(s)['p'+i]||'').trim()&&D(s).pt&&D(s).pt[i-1]).length,0)}));
+const movedH=l=>{const m=moved(l),t=Math.max(1,...m.map(x=>x.v));return m.map(x=>`<div class="tg" style="--c:${x.c}"><span>${esc(x.n)}</span><div class="bar"><i style="width:${x.v/t*100}%"></i></div><strong>${x.v===1?'1 task':x.v+' tasks'}</strong></div>`).join('')};
+function week(){
+  wk=wk||monday(clampD(now()));const l=Array.from({length:7},(_,i)=>addD(wk,i)),sc=l.map(score).filter(v=>v!=null),f=s=>parse(s).getDate()+' '+MON[parse(s).getMonth()].slice(0,3);
+  $('wkT').textContent='My week: '+f(l[0])+' to '+f(l[6]);$('wkN').textContent='Every Sunday, 20 minutes. Which of my 5 results moved?';$('wkP').disabled=wk<='2026-12-28';$('wkX').disabled=wk>='2027-12-27';
+  $('wkK').innerHTML=[[sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):0,'average score'],[sc.length+'/7','days tracked'],[l.reduce((a,s)=>a+[1,2,3].filter(i=>(D(s)['p'+i]||'').trim()&&D(s).pt&&D(s).pt[i-1]).length,0),'important tasks done']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+  $('wkR').innerHTML=movedH(l);document.querySelectorAll('[data-wk]').forEach(e=>{if(document.activeElement!==e)e.value=(rv['w-'+wk]||{})[e.dataset.wk]||''})}
+$('wkP').onclick=()=>{wk=addD(wk,-7);week();lock()};$('wkX').onclick=()=>{wk=addD(wk,7);week();lock()};
+$('v-report').addEventListener('input',e=>{const k=e.target.dataset.wk;if(!k)return;rv['w-'+wk]={...rv['w-'+wk],[k]:e.target.value,at:Date.now()};queue('r-w-'+wk)});
 function report(){
+  week();
   const a=M(rm,1),b=M(rm,len(rm)),t=now(),end=t<b?t:b,L=[];for(let i=1;i<=len(rm);i++)L.push(M(rm,i));
   theme(rm);$('rTitle').textContent=MON[rm]+' report';$('rPrev').disabled=rm===0;$('rNext').disabled=rm===11;$('bEnd').textContent=len(rm);
   const first=L.find(logged),past=first?L.filter(s=>s>=first&&(s<=end||logged(s))&&!D(s).rest):[],sc=past.map(score).filter(v=>v!=null),good=past.filter(s=>score(s)>=60).length;
@@ -364,6 +428,7 @@ function report(){
   $('miss').innerHTML=mis.map(o=>`<div class="tg" style="--c:#5c5566"><span>${esc(o.n)}</span><div class="bar"><i style="width:${o.m/o.p*100}%"></i></div><strong>${o.m} of ${o.p} missed</strong></div>`).join('')+(top?`<p class="say">Most common reason: ${WHY.find(w=>w[0]===top[0])[1].toLowerCase()}, ${top[1]} ${top[1]===1?'time':'times'}.</p>`:'')||'<p class="note">Nothing marked "Not done" yet.</p>';
   $('pub').innerHTML=TG.filter(x=>x[4]==='o').map(x=>{const n=count(x[0],a,b),g=Math.max(1,Math.round((plan.targets[x[0]]||0)/12));return{h:`<div class="tg" style="--c:${CAT[x[3]][1]}"><span>${x[1]}</span><div class="bar"><i style="width:${Math.min(100,n/g*100)}%"></i></div><strong>${n?n+' of '+g:'None yet'}</strong></div>`}}).map(x=>x.h).join('');
   $('pubList').innerHTML=outs(a,b).map(o=>`<div class="item"><div><b>${lk(o)}</b><br><span>${parse(o.s).getDate()} ${MON[rm].slice(0,3)}. ${esc(label(o.y))}${o.q>1?' × '+(+o.q):''}</span></div></div>`).join('');
+  $('mvd').innerHTML=movedH(L);
   document.querySelectorAll('[data-rv]').forEach(e=>{if(document.activeElement!==e)e.value=(rv[a.slice(0,7)]||{})[e.dataset.rv]||''});lock()}
 $('rPrev').onclick=()=>{rm--;report()};$('rNext').onclick=()=>{rm++;report()};
 $('v-report').addEventListener('input',e=>{const k=e.target.dataset.rv;if(!k)return;const m='2027-'+pad(rm+1);rv[m]={...rv[m],[k]:e.target.value,at:Date.now()};queue('r-'+m)});
@@ -375,6 +440,8 @@ function planV(){
   theme(+cur.slice(5,7)-1);$('tpl').value=tpl;
   $('editor').innerHTML=plan.tpl[tpl].map((b,i)=>`<div class="ed" data-e="${i}"><input type="time" id="et${i}" data-f="t" value="${esc(b.t)}" aria-label="Start time"><input type="number" id="em${i}" data-f="m" min="5" max="600" step="5" value="${esc(b.m)}" aria-label="Minutes"><input class="wide" id="en${i}" data-f="n" maxlength="100" value="${esc(b.n)}" aria-label="Activity"><select id="ec${i}" data-f="c" aria-label="Type">${Object.entries(CAT).map(c=>`<option value="${c[0]}" ${c[0]===b.c?'selected':''}>${c[1][0]}</option>`).join('')}</select><button data-rm="${i}" aria-label="Remove ${esc(b.n)}">Remove</button></div>`).join('');total();
   $('tEdit').innerHTML=TG.map(t=>`<label for="tg-${t[0]}" style="margin:0">${t[1]}<input id="tg-${t[0]}" data-tg="${t[0]}" type="number" min="0" max="2000" inputmode="numeric" value="${esc(plan.targets[t[0]])}"></label>`).join('');
+  const L=plan.life,nb=Object.values(plan.tpl).flat().length,row=(ok,n,t,h)=>`<div class="item"><div><b>${n}: ${ok?'loaded':'not loaded yet'}</b><br><span>${t}</span></div>${ok?h:''}</div>`;
+  $('files').innerHTML=row(plan.res.length,'My plan (my-private-plan.json)',plan.res.length?`${nb} activities, ${plan.miles.length} dates, ${plan.res.length} main results. You see them in Today, Month, Goals and below.`:'Your timetable, goals and dates.','<a href="#goals">Open Goals</a>')+row(L,'My vision (my-private-vision.json)',L?`${L.all.flatMap(g=>g.i).length} life goals and ${L.y27.flatMap(g=>g.i).length} goals for 2027. You see them in Vision.`:'Your vision board and life goals.','<a href="#vision">Open Vision</a>');
   $('waterT').value=plan.water;$('swDate').value=plan.sw;lock()}
 const moveAll=n=>{const all=Object.values(plan.tpl).flat();if(all.some(b=>mins(b.t)+n<0||mins(b.t)+b.m+n>1440)){toast('The day would cross midnight. Change single times below');return}for(const b of all){const t=mins(b.t)+n;b.t=pad(t/60|0)+':'+pad(t%60)}touchPlan();planV()};
 $('early').onclick=()=>moveAll(-15);$('late').onclick=()=>moveAll(15);
@@ -387,21 +454,36 @@ $('tEdit').addEventListener('input',e=>{const k=e.target.dataset.tg;if(k&&e.targ
 $('waterT').oninput=e=>{const n=Math.round(+e.target.value);if(n>=1&&n<=16){plan.water=n;touchPlan()}};$('swDate').onchange=e=>{if(e.target.value){plan.sw=e.target.value;touchPlan()}};
 $('copy').onclick=async()=>{const t=JSON.stringify({plan,days,rv});try{await navigator.clipboard.writeText(t);toast('Copied. Paste it into a note.')}catch{$('imp').value=t;$('imp').select();toast('Copy the text in the box')}};
 $('doImp').onclick=()=>{let o;try{o=JSON.parse($('imp').value)}catch{}if(!o||!o.plan||!o.plan.tpl||!o.days){toast('That is not a planner backup');return}
-  const old=clone({plan,days,rv}),put=x=>{plan={...clone(DEF),...clone(x.plan)};touchPlan();for(const s in x.days){days[s]={...x.days[s],at:Date.now()};queue('d-'+s)}for(const m in x.rv||{}){rv[m]={...x.rv[m],at:Date.now()};queue('r-'+m)}route()};put(o);$('imp').value='';toast('Backup restored',()=>put(old))};
+  const old=clone({plan,days,rv}),put=x=>{const lf=plan.life;plan={...clone(DEF),...clone(x.plan)};if(!plan.life&&lf)plan.life=lf;touchPlan();for(const s in x.days){days[s]={...x.days[s],at:Date.now()};queue('d-'+s)}for(const m in x.rv||{}){rv[m]={...x.rv[m],at:Date.now()};queue('r-'+m)}route()};put(o);$('imp').value='';toast('Backup restored',()=>put(old))};
 
 // ---------- news ----------
 const url=u=>/^https?:\/\//i.test(u||'')?esc(u):'#';
+let NI=[];$('newsBox').onclick=e=>{const i=e.target.dataset.sv;if(i==null)return;addTo('learn',{n:NI[i].title,l:NI[i].url,s:'News'});e.target.textContent='Saved in Lists';e.target.disabled=true};
 async function news(){
   theme(+cur.slice(5,7)-1);const get=async f=>{for(const b of [window.PLANNER_CONFIG.NEWS_BASE,'news-data/']){try{const q=await fetch(b+f,{cache:'no-cache'});if(q.ok){const j=await q.json();if(f!=='index.json'||j.dates.length)return j}}catch{}}throw 0};
   try{const {dates}=await get('index.json'),b=await get(dates[0]+'.json');
     $('nWhen').textContent='Updated '+b.generated_at.slice(0,16).replace('T',' ')+'. The filter can miss a story.';
-    $('newsBox').innerHTML=b.sections.map(s=>`<h2>${esc(s.title)}</h2>`+(s.items.map(i=>`<div class="st"><a href="${url(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a><p class="note">${esc(i.source)}${i.also_in&&i.also_in.length?'. Also: '+esc(i.also_in.slice(0,3).join(', ')):''}</p>${i.summary?`<p>${esc(i.summary)}</p>`:''}</div>`).join('')||`<p class="note">${esc(s.empty)}</p>`)+(s.links||[]).map(l=>`<p><a href="${url(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a></p>`).join('')).join('');
+    NI=b.sections.flatMap(s=>s.items);let ni=0;$('newsBox').innerHTML=b.sections.map(s=>`<h2>${esc(s.title)}</h2>`+(s.items.map(i=>`<div class="st"><a href="${url(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a><p class="note">${esc(i.source)}${i.also_in&&i.also_in.length?'. Also: '+esc(i.also_in.slice(0,3).join(', ')):''}</p>${i.summary?`<p>${esc(i.summary)}</p>`:''}<div class="row f"><button data-sv="${ni++}">Save to my Learning list</button></div></div>`).join('')||`<p class="note">${esc(s.empty)}</p>`)+(s.links||[]).map(l=>`<p><a href="${url(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a></p>`).join('')).join('');
   }catch{$('nWhen').textContent='There is no news yet. It starts after the daily news step in the setup guide.'}}
 
 // ---------- speak ----------
 let LES=null,stopRec=null,aud=null,spoke='';
 const ord=s=>Math.round(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8))/864e5)+719163;
+let ENG=null;const WD=['sun','mon','tue','wed','thu','fri','sat'];
+async function focus(){
+  try{ENG=ENG||await(await fetch('english.json')).json()}catch{$('focusBox').innerHTML='<p class="note">Today\'s skill could not be loaded. Check your internet and open this page again.</p>';return}
+  const t=now(),w=WD[parse(t).getDay()],wn=Math.max(0,Math.floor((ord(t)-ord('2027-01-04'))/7))%6,[tn,l]=ENG.days[w],F=l[wn];
+  if($('focusBox').dataset.d!==t){$('focusBox').dataset.d=t;$('focusBox').innerHTML=`<div class="card"><p class="note">${DOW[parse(t).getDay()]}: ${esc(tn)}. Week ${wn+1} of 6</p><h3>${esc(F.t)}</h3><p>${esc(F.w)}</p><ol>${F.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+    <h3>Say these 5 times</h3>${F.say.map((x,i)=>`<div class="item"><b>${esc(x)}</b><button data-hear="${i}" aria-label="Listen: ${esc(x)}">Listen</button></div>`).join('')}
+    <h3 class="f">Do this today</h3><p>${esc(F.task)}</p><h3 class="f">Study this</h3><p><a href="${url(F.v[1])}" target="_blank" rel="noopener">${esc(F.v[0])}</a></p>
+    <div class="f"><label for="fNote">What I learned</label><textarea id="fNote"></textarea></div><div class="f"><label for="fAsk">What is not clear (optional)</label><input id="fAsk" maxlength="500"></div><div class="row f"><button class="main" id="fSave">I studied it: save</button></div></div>`;
+    $('focusBox').onclick=e=>{const i=e.target.dataset.hear;if(i!=null){if(!window.speechSynthesis){toast('This browser cannot read aloud');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(F.say[i].replace(/\([^)]*\)/g,', ').replace(/-/g,'').replace(/[A-Z]{2,}/g,x=>x.toLowerCase()));u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}
+      if(e.target.id==='fSave'){addTo('learn',{n:F.t+': '+F.v[0],l:F.v[1],s:'English video',x:$('fNote').value.trim(),q:$('fAsk').value.trim()});$('fNote').value='';$('fAsk').value=''}};
+    $('vidBox').innerHTML=ENG.videos.map(v=>`<div class="item"><a href="${url(v[1])}" target="_blank" rel="noopener">${esc(v[0])}</a></div>`).join('')}
+  const c=(rv.can||{}).ok||{};$('canBox').innerHTML=ENG.can.map((x,i)=>`<label class="gl ${c[i]?'done':''}"><input type="checkbox" data-can="${i}" ${c[i]?'checked':''}><span style="text-decoration:none">${esc(x)}</span></label>`).join('');lock()}
+$('canBox').onchange=e=>{const i=e.target.dataset.can;if(i==null)return;const o={...((rv.can||{}).ok||{})};if(e.target.checked)o[i]=now();else delete o[i];rv.can={ok:o,at:Date.now()};queue('r-can')};
 async function speak(){
+  focus();
   theme(+cur.slice(5,7)-1);const t=now();if(spoke===t){notes();return}
   try{LES=LES||await(await fetch('lessons.json')).json()}catch{$('speakBox').innerHTML='<p class="note">The lesson could not be loaded. Check your internet and open this page again.</p>';return}
   spoke=t;const at=n=>LES[((ord(t)-n)%LES.length+LES.length)%LES.length],L=at(0);
@@ -432,27 +514,109 @@ async function record(){
   R.ondataavailable=e=>e.data.size&&ch.push(e.data);R.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(aud)URL.revokeObjectURL(aud);aud=URL.createObjectURL(new Blob(ch,{type:R.mimeType}));$('play').src=aud;$('play').hidden=false;S.textContent='Listen for one mistake, then record again. The recording is not saved.'};
   stopRec=()=>{stopRec=null;clearInterval(iv);B.textContent='Record again';if(R.state!=='inactive')R.stop()};if(window.speechSynthesis)speechSynthesis.cancel();R.start();B.textContent='Stop';S.textContent='Recording. Speak slowly.'}
 
+// ---------- vision ----------
+const G=(t,l)=>l.map((g,a)=>`<details><summary>${esc(g.a)} (${g.i.filter(x=>x[1]).length} of ${g.i.length} done)</summary>${g.i.map((x,i)=>`<div class="gl ${x[1]?'done':''}"><input type="checkbox" data-g="${t}|${a}|${i}" ${x[1]?'checked':''} aria-label="${esc(x[0])}"><span>${esc(x[0])}</span><button data-g="${t}|${a}|${i}|x" aria-label="Remove: ${esc(x[0])}">Remove</button></div>`).join('')}<div class="row f"><button data-g="${t}|${a}|+">Add a goal here</button></div></details>`).join('');
+function vision(){
+  const L=plan.life;theme(+cur.slice(5,7)-1);$('vBody').hidden=!L;
+  $('vSay').textContent=L?L.say:'2027 is my year.';
+  const t=now(),n=ord('2027-12-31')-ord(t)+1;$('vLeft').textContent=t<'2027-01-01'?(ord('2027-01-01')-ord(t)===1?'2027 starts tomorrow.':`2027 starts in ${ord('2027-01-01')-ord(t)} days.`):n>0?`Day ${366-n} of 365. ${plan.line||''}`:plan.line||'';
+  if(!L){lock();return}
+  $('board').innerHTML=L.board.map(b=>{const p=(pics[b.k]||{}).d;return `<label class="tile ${p?'pic':''}" style="--c:${esc(b.c)}">${p?`<img src="${esc(p)}" alt=""><button type="button" data-px="${esc(b.k)}" aria-label="Remove the picture: ${esc(b.t)}">Remove</button>`:''}<div><b>${esc(b.t)}</b><span>${esc(b.x)}</span></div><input type="file" accept="image/*" data-pic="${esc(b.k)}" aria-label="Add a picture: ${esc(b.t)}"></label>`}).join('');
+  $('vSteps').innerHTML=L.steps.map(x=>`<div><b>${esc(x[0])}</b>${x.slice(1).map(y=>`<p>${esc(y)}</p>`).join('')}</div>`).join('');
+  $('vVals').innerHTML=L.values.map(x=>`<span>${esc(x)}</span>`).join('');
+  const open=[...document.querySelectorAll('#v-vision details')].map(d=>d.open),c=l=>{const a=l.flatMap(g=>g.i);return `${a.filter(x=>x[1]).length} of ${a.length} done. Open an area to tick, add or remove.`};
+  $('lgN').textContent=c(L.all);$('lgM').textContent=c(L.y27);$('lgL').innerHTML=G('all',L.all);$('lgY').innerHTML=G('y27',L.y27);document.querySelectorAll('#v-vision details').forEach((d,i)=>d.open=!!open[i]);
+  lock();wall()}
+$('vGo').onclick=()=>go(now());
+for(const i of ['lgL','lgY'])$(i).addEventListener('click',e=>{const g=e.target.dataset.g;if(!g)return;const [t,a,i,x]=g.split('|'),l=plan.life[t][a].i;
+  if(i==='+'){const n=(prompt('Write your new goal')||'').trim().slice(0,300);if(!n)return;l.push([n,0])}
+  else if(x){const o=l.splice(+i,1)[0];toast('Goal removed',()=>{plan.life[t][a].i.splice(+i,0,o);touchPlan();route()})}
+  else l[i][1]=e.target.checked?1:0;touchPlan();vision()});
+$('board').onclick=e=>{const k=e.target.dataset.px;if(!k)return;e.preventDefault();const o=pics[k];pics[k]={d:'',at:Date.now()};saveP();queue('v-'+k);vision();toast('Picture removed',()=>{pics[k]={d:o.d,at:Date.now()};saveP();queue('v-'+k);route()})};
+const img=u=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=u});
+$('board').onchange=async e=>{const k=e.target.dataset.pic,f=e.target.files&&e.target.files[0];if(!k||!f)return;const o=URL.createObjectURL(f);
+  try{const i=await img(o),z=Math.min(1,900/Math.min(i.width,i.height)),c=document.createElement('canvas'),m=Math.min(i.width,i.height);c.width=c.height=Math.round(m*z);c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,c.width,c.height);
+    let q=.8,d;do{d=c.toDataURL('image/jpeg',q);q-=.12}while(d.length>260000&&q>.2);pics[k]={d,at:Date.now()};saveP();queue('v-'+k);vision();toast('Picture saved')}catch{toast('This picture could not be opened. Try a JPG or a screenshot')}URL.revokeObjectURL(o)};
+// ---------- wallpaper ----------
+const GAB='Gabarito, Figtree, sans-serif',SAN='Figtree, system-ui, sans-serif';
+function lines(x,t,w){const o=[];let l='';for(const p of t.split(' ')){const n=l?l+' '+p:p;if(x.measureText(n).width>w&&l){o.push(l);l=p}else l=n}o.push(l);return o}
+let wallN=0;
+async function wall(){
+  const L=plan.life;if(!L)return;const me=++wallN,k=$('wStyle').value,ps={};
+  try{await Promise.all([document.fonts.load('800 80px Gabarito'),document.fonts.load('600 40px Figtree')])}catch{}
+  if(k==='colour')for(const b of L.board){const d=(pics[b.k]||{}).d;if(d)try{ps[b.k]=await img(d)}catch{}}
+  if(me!==wallN)return;const c=$('wc'),x=c.getContext('2d'),W=1290,H=2796,P=96;x.textBaseline='alphabetic';x.textAlign='left';
+  const words=L.wall.line.split(' ');
+  if(k==='colour'){
+    x.fillStyle='#fff8ec';x.fillRect(0,0,W,H);const gap=22,z=(W-P*2-gap*2)/3,y0=960;
+    x.fillStyle='#221a2c';x.font=`800 132px ${GAB}`;[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')].forEach((l,i)=>x.fillText(l,P,y0-190+i*132));
+    L.board.slice(0,9).forEach((b,i)=>{const X=P+(i%3)*(z+gap),Y=y0+(i/3|0)*(z+gap);x.save();x.beginPath();x.roundRect(X,Y,z,z,38);x.clip();x.fillStyle=b.c;x.fillRect(X,Y,z,z);
+      if(ps[b.k]){x.drawImage(ps[b.k],X,Y,z,z);const g=x.createLinearGradient(0,Y+z*.45,0,Y+z);g.addColorStop(0,'#0000');g.addColorStop(1,'#000c');x.fillStyle=g;x.fillRect(X,Y,z,z)}
+      x.fillStyle='#fff';x.font=`700 48px ${GAB}`;const l=lines(x,b.w||b.t,z-52);l.forEach((q,j)=>x.fillText(q,X+28,Y+z-32-(l.length-1-j)*50));x.restore()});
+    x.fillStyle='#221a2c';x.font=`600 47px ${SAN}`;lines(x,L.wall.say,W-P*2).forEach((l,i)=>x.fillText(l,P,y0+3*z+2*gap+96+i*64))
+  }else{
+    const g=k==='gold',ink=g?'#f1dca7':'#2b2621',mut=g?'#c9b684':'#6b6257';x.fillStyle=g?'#12100c':'#f7f2e8';x.fillRect(0,0,W,H);
+    x.strokeStyle=g?'#d9b25f55':'#c4653a40';x.lineWidth=3;for(let i=0;i<7;i++){x.beginPath();x.arc(W+40,1010,250+i*150,0,Math.PI*2);x.stroke()}
+    x.fillStyle=g?'#e3bd66':'#c4653a';[[250,2.5],[400,3.5],[550,3.85],[850,3.95]].forEach(([q,a])=>{x.beginPath();x.arc(W+40+Math.cos(a)*q,1010+Math.sin(a)*q,17,0,Math.PI*2);x.fill()});
+    x.fillStyle=ink;x.font=`800 230px ${GAB}`;words.forEach((w,i)=>x.fillText(w,P,1130+i*226));const y=1130+words.length*226;
+    x.font=`600 52px ${SAN}`;x.fillStyle=ink;const l=lines(x,L.wall.say,W-P*2);l.forEach((q,i)=>x.fillText(q,P,y-60+i*74));
+    x.font=`600 43px ${SAN}`;x.fillStyle=mut;lines(x,L.values_short.join(',  '),W-P*2).forEach((q,i)=>x.fillText(q,P,y-60+l.length*74+50+i*62))}}
+$('wStyle').onchange=wall;
+$('wSave').onclick=async()=>{await wall();const b=await new Promise(r=>$('wc').toBlob(r,'image/png')),f=new File([b],'my-2027-wallpaper.png',{type:'image/png'});
+  if(matchMedia('(pointer: coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Wallpaper saved in Downloads')};
+// ---------- lists ----------
+const LK={learn:['Learning','Videos, news and papers I studied. Write what is not clear, then ask Claude.',[['n','Title','t'],['s','Type',['English video','Technical video','News','Research paper','Course','Other']],['l','Link','u'],['x','What I learned','a'],['q','My question','a']]],
+jobs:['Applications','Only good ones. A change of stage tells you what works.',[['n','Company and role','t'],['s','Stage',['Found it','Applied','Interview','Task or test','Offer','Not now']],['l','Link','u'],['d','Next step date','d'],['x','Next step and notes','a']]],
+people:['People','Founders, researchers and friends I want to stay in touch with.',[['n','Name and what they do','t'],['s','Where we met',['Event','LinkedIn','X','Sport','Study','Other']],['l','Link','u'],['d','Follow up on','d'],['x','What we talked about','a']]],
+ideas:['Ideas','Write it here and go back to today\'s work. Read them once a month.',[['n','Idea','t'],['s','Type',['Business','AI project','Content','Research','Travel','Other']],['x','Notes','a']]],
+money:['Money','One line each month, always in the same currency.',[['s','Month',MON],['i','Money I earned','n'],['o','Money I spent','n'],['v','Money I saved','n'],['x','Notes','a']]]};
+let LT='learn',edit=-1;const LI=k=>(rv['l-'+k]||{}).items||[],setL=(k,items)=>{rv['l-'+k]={items,at:Date.now()};queue('r-l-'+k)};
+const due=s=>['jobs','people'].flatMap(k=>LI(k).filter(o=>o.d&&(o.d===s||s===now()&&o.d<s)&&o.s!=='Not now').map(o=>(o.d<s?'Late: ':'Today: ')+(k==='jobs'?'next step for ':'follow up with ')+o.n));
+const OUT={'English video':'engvid','Research paper':'read'};
+function addTo(k,o){for(const i in o)if(!o[i])delete o[i];o.c=now();setL(k,[o,...LI(k)]);const y=k==='jobs'&&o.s==='Applied'?'apply':k==='learn'?OUT[o.s]:'';
+  if(y){const s=clampD(now()),d=E(s);(d.out=d.out||[]).push({y,n:o.n.slice(0,300),q:1,...(/^https?:/i.test(o.l||'')?{l:o.l}:{})});touch(s,1)}toast(y?'Saved. It also counts in your numbers for today':'Saved in Lists')}
+function lists(){
+  theme(+cur.slice(5,7)-1);const [n,note,fs]=LK[LT],it=LI(LT);$('lTabs').innerHTML=Object.entries(LK).map(([k,v])=>`<button data-l="${k}" aria-pressed="${k===LT}">${v[0]}</button>`).join('');$('lTitle').textContent=n;$('lNote').textContent=note;
+  $('lFields').innerHTML=fs.map(([k,l,t])=>{const v=edit>=0?(it[edit]||{})[k]??'':'',id='lf-'+k;return `<div class="${t==='a'||t==='t'?'wide':''}"><label for="${id}">${l}</label>${Array.isArray(t)?`<select id="${id}">${t.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`:t==='a'?`<textarea id="${id}" maxlength="3000">${esc(v)}</textarea>`:`<input id="${id}" value="${esc(v)}" ${t==='d'?'type="date"':t==='u'?'type="url" placeholder="https://"':t==='n'?'type="number" step="any" inputmode="decimal"':'required maxlength="300"'}>`}</div>`}).join('');
+  $('lAdd').textContent=edit>=0?'Save changes':'Add';$('lCancel').hidden=edit<0;$('lAsk').hidden=LT!=='learn'||!it.some(o=>o.q);
+  const f=x=>Number(x||0).toLocaleString('en-US'),sum=k=>it.reduce((a,o)=>a+(+o[k]||0),0);
+  $('lItems').innerHTML=(LT==='money'&&it.length?`<div class="kpi">${[['i','earned'],['o','spent'],['v','saved']].map(x=>`<div><b>${f(sum(x[0]))}</b>${x[1]} in total</div>`).join('')}</div>`:'')+(it.map((o,i)=>`<div class="li"><b>${LT==='money'?esc(o.s):lkL(o)}</b>${LT==='money'?`<p>Earned ${f(o.i)}. Spent ${f(o.o)}. Saved ${f(o.v)}.</p>`:`<p><span class="tag">${esc(o.s||'Other')}</span>${o.d?'<span class="tag">'+parse(o.d).getDate()+' '+MON[parse(o.d).getMonth()].slice(0,3)+'</span>':''}</p>`}${o.x?`<p>${esc(o.x)}</p>`:''}${o.q?`<p><b>My question:</b> ${esc(o.q)}</p>`:''}<div class="row"><button data-ed="${i}">Edit</button><button data-rx="${i}">Remove</button></div></div>`).join('')||'<p class="note">Nothing here yet.</p>');lock()}
+const lkL=o=>LT==='money'?'':/^https?:\/\//i.test(o.l||'')?`<a href="${esc(o.l)}" target="_blank" rel="noopener">${esc(o.n)}</a>`:esc(o.n);
+$('lTabs').onclick=e=>{const k=e.target.dataset.l;if(k){LT=k;edit=-1;lists()}};$('lCancel').onclick=()=>{edit=-1;lists()};
+$('lForm').onsubmit=e=>{e.preventDefault();const o={};for(const [k] of LK[LT][2])o[k]=$('lf-'+k).value.trim();if(LT!=='money'&&!o.n)return;
+  if(edit>=0){const it=[...LI(LT)],was=it[edit];it[edit]={...o,c:was.c};setL(LT,it);if(LT==='jobs'&&o.s==='Applied'&&was.s==='Found it'){const s=clampD(now()),d=E(s);(d.out=d.out||[]).push({y:'apply',n:o.n,q:1});touch(s,1)}edit=-1;toast('Changes saved')}else addTo(LT,o);lists()};
+$('lItems').onclick=e=>{const i=e.target.dataset.ed,x=e.target.dataset.rx,k=LT;if(i!=null){edit=+i;lists();$('lFields').querySelector('input,select').focus();scrollTo(0,0)}
+  if(x!=null){const it=[...LI(k)],o=it.splice(+x,1)[0];edit=-1;setL(k,it);lists();toast('Removed',()=>{const y=[...LI(k)];y.splice(+x,0,o);setL(k,y);route()})}};
+$('lAsk').onclick=async()=>{const t='I am learning English (goal: C1) and technology. Please explain these in simple English, with one example each:\n'+LI('learn').filter(o=>o.q).slice(0,15).map((o,i)=>`${i+1}. ${o.q}\n   From: ${o.n}${o.l?' '+o.l:''}`).join('\n');try{await navigator.clipboard.writeText(t);toast('Copied. Paste it into Claude')}catch{toast('Copying did not work in this browser')}};
+
 // ---------- first start and account ----------
-$('planFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('imp').value=await f.text();$('doImp').click();first()};
-const first=()=>{$('start').hidden=!(ready&&!planAt)};
+async function loadFiles(e){const fs=[...e.target.files];e.target.value='';let n=0;
+  const all=[];for(const f of fs){try{all.push(JSON.parse(await f.text()))}catch{toast(f.name+' could not be read')}}
+  for(const o of all.sort((a,b)=>(a.life?1:0)-(b.life?1:0))){if(o.life&&o.life.board){plan.life=clone(o.life);touchPlan();n++}else if(o.plan&&o.plan.tpl){$('imp').value=JSON.stringify(o);$('doImp').click();n++}else toast('That is not one of your planner files')}
+  if(n)toast(n===1?'File loaded':n+' files loaded');route()}
+$('planFile').onchange=loadFiles;$('planFile2').onchange=loadFiles;
+const first=()=>{const p=!planAt||!plan.res.length,v=!plan.life;$('start').hidden=!(ready&&(p||v));$('startT').textContent=(p&&v?'Choose my-private-plan.json and my-private-vision.json':p?'Choose my-private-plan.json':'Choose my-private-vision.json')+' from your Mac. You do this once. After that your phone gets it too.'};
 $('out').onclick=()=>{if(dirty.size||Object.values(busy).some(Boolean)){toast('Still saving. Try again in a moment, with internet on');return}window.planCloud.signOut()};
 
 // ---------- shell ----------
 let tt,undoF;function toast(t,f){$('tText').textContent=t;undoF=f;$('undo').hidden=!f;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),f?8000:3500)}
 $('undo').onclick=()=>{$('toast').classList.remove('on');undoF&&undoF()};
 const theme=m=>{document.documentElement.style.setProperty('--m',MC[m]);$('theme').textContent=plan.line||''};
-const V={today,month,year,goals,report,news,speak,plan:planV};
-function route(){const k=V[location.hash.slice(1)]?location.hash.slice(1):'today';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('#nav a').forEach(a=>{const o=a.hash==='#'+k;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});V[k]();first();if(k!=='speak'&&stopRec)stopRec()}
+const V={vision,today,month,year,goals,report,news,speak,lists,plan:planV};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)history.replaceState(null,'','#vision');
+function route(){const k=V[location.hash.slice(1)]?location.hash.slice(1):'vision';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('#nav a').forEach(a=>{const o=a.hash==='#'+k;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});V[k]();first();$('nav').scrollTo({left:$('nav').querySelector('.on').offsetLeft-$('nav').offsetLeft-60});if(k!=='speak'&&stopRec)stopRec()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 // editing waits until saved data has been read
-function lock(){const off=!ready&&!local;document.querySelectorAll('main .view.on [data-k],main .view.on [data-b],main .view.on [data-y],#close,main .view.on [data-pt],main .view.on [data-w],main .view.on [data-m],#rest,#outForm button,main .view.on [data-ms],main .view.on [data-rv],#v-plan input,#v-plan select,#v-plan textarea,#v-plan button').forEach(e=>e.disabled=off)}
+function lock(){const off=!ready&&!local;document.querySelectorAll('main .view.on [data-k],main .view.on [data-b],main .view.on [data-y],#close,main .view.on [data-pt],main .view.on [data-w],main .view.on [data-m],#rest,#outForm button,main .view.on [data-ms],main .view.on [data-rv],#v-plan input,#v-plan select,#v-plan textarea,#v-plan button,#carry,#v-lists button,#v-lists input,#v-lists select,#v-lists textarea,.view.on [data-wk],#v-vision .board input,#v-vision [data-g],.view.on [data-can]').forEach(e=>e.disabled=off)}
 function merge(snap){
   let ch=false;const seen=new Set();
   snap.docs.forEach(q=>{const x=q.data(),id=q.id;seen.add(id);if(!x)return;
     if(id==='plan2'&&x.plan){if((x.at||0)>planAt){plan={...clone(DEF),...clone(x.plan)};planAt=x.at;ch=true}else if((x.at||0)<planAt&&!busy[id])dirty.add(id)}
     else if(id.startsWith('d-')&&x.day){const s=id.slice(2),l=days[s]&&days[s].at||0,r=x.day.at||0;if(!days[s]||r>l){days[s]=clone(x.day);ch=true}else if(r<l&&!busy[id])dirty.add(id)}
+    else if(id.startsWith('v-')&&x.pic){const k=id.slice(2),l=pics[k]&&pics[k].at||0,r=x.pic.at||0;if(r>l){pics[k]=x.pic;saveP();ch=true}else if(r<l&&!busy[id])dirty.add(id)}
     else if(id.startsWith('r-')&&x.rv){const m=id.slice(2),l=rv[m]&&rv[m].at||0,r=x.rv.at||0;if(!rv[m]||r>l){rv[m]=clone(x.rv);ch=true}else if(r<l&&!busy[id])dirty.add(id)}});
-  if(!ready){if(planAt&&!seen.has('plan2'))dirty.add('plan2');for(const s in days)if(days[s].at&&!seen.has('d-'+s))dirty.add('d-'+s);for(const m in rv)if(!seen.has('r-'+m))dirty.add('r-'+m)}
+  if(!ready){if(planAt&&!seen.has('plan2'))dirty.add('plan2');for(const s in days)if(days[s].at&&!seen.has('d-'+s))dirty.add('d-'+s);for(const m in rv)if(!seen.has('r-'+m))dirty.add('r-'+m);for(const k in pics)if(!seen.has('v-'+k))dirty.add('v-'+k)}
   return ch}
 route();lock();
 const wait=setTimeout(()=>{if(!ready){local=true;lock();$('status').textContent='Saved on this device only. Your account storage did not answer'}},10000);
@@ -464,7 +628,7 @@ const wait=setTimeout(()=>{if(!ready){local=true;lock();$('status').textContent=
       if(first)$('status').textContent='Saved to your account';for(const d of [...dirty])if(!timers[d]||first)push(d)},()=>{if(!ready){clearTimeout(wait);local=true;lock()}$('status').textContent='Saved on this device only for now'})
   }catch{clearTimeout(wait);local=true;lock();$('status').textContent='Saved on this device only'}
 })();
-setInterval(()=>{if(!document.hidden&&cur===now()&&(location.hash||'#today')==='#today'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement?.tagName||''))today()},60000);
+setInterval(()=>{if(!document.hidden&&cur===now()&&location.hash==='#today'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement?.tagName||''))today()},60000);
 }
 </script>
 </body>

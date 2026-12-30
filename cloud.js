@@ -37,7 +37,7 @@
       const j = await send(`${AUTH}/v1/accounts:signInWithPassword?key=${C.FIREBASE_API_KEY}`, { email: $("email").value.trim(), password: $("password").value, returnSecureToken: true });
       const before = await Promise.race([user, null]);
       keep(j.localId, j.idToken, j.refreshToken, +j.expiresIn);
-      if (before && before !== me.id) { localStorage.removeItem("planner2027"); location.reload(); return; }
+      if (before && before !== me.id) { localStorage.removeItem("planner2027"); localStorage.removeItem("planner2027pics"); location.reload(); return; }
       $("password").value = ""; $("loginMsg").textContent = ""; show(false); signedIn(me.id); dispatchEvent(new Event("planner-again"));
     } catch (x) {
       $("loginMsg").textContent = /INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(x.message) ? "The email or password is not correct."
@@ -72,7 +72,7 @@
   });
   window.planCloud = {
     use: async (n) => (n === "user" ? { id: () => user } : { collection: col }),
-    signOut: async () => { try { localStorage.removeItem(KEY); localStorage.removeItem("planner2027"); } catch {} location.reload(); },
+    signOut: async () => { try { localStorage.removeItem(KEY); localStorage.removeItem("planner2027"); localStorage.removeItem("planner2027pics"); } catch {} location.reload(); },
   };
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
