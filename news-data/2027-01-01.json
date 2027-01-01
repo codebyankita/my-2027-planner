@@ -1,0 +1,280 @@
+{
+ "date": "2027-01-01",
+ "generated_at": "2027-01-01T09:45+07:00",
+ "mode": "headlines",
+ "sections": [
+  {
+   "id": "world",
+   "title": "World politics",
+   "items": [
+    {
+     "title": "US raises tariff on Canadian autos, intensifying trade war",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQlRfZzQ5Ul9ILUZDZWNlMWt1T3RkVEdzbWVWbmZINWctUGpwa05TR2ljR3A3TklhbjUyTWlRRTZnTGtqLU1GbkRFU2VNejlCTGZmb1huRGViTEZtR3p5bHpNYmdQMVhyLVhZWE52SzZodmhvRUszQnpEVHphaUlGVkNnZi1zRXBFVkk0NFBheGdPSGtQdFo4?oc=5",
+     "source": "Reuters",
+     "published": 1798763484,
+     "also_in": [
+      "Al Jazeera",
+      "Al Jazeera – Breaking News, World News a",
+      "Yahoo News Australia",
+      "BBC News",
+      "BBC",
+      "The Guardian"
+     ],
+     "original_title": "US raises tariff on Canadian autos, intensifying trade war",
+     "summary": "Trump says Canada has been 'ripping us off for years' as he escalates tensions with the US's neighbour.",
+     "why": "",
+     "section": "world"
+    },
+    {
+     "title": "Trump announces 15 percent tariff on copper imports to US",
+     "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss",
+     "source": "Al Jazeera – Breaking News, World News a",
+     "published": 1798767686,
+     "also_in": [
+      "Reuters",
+      "Euronews.com"
+     ],
+     "original_title": "Trump announces 15 percent tariff on copper imports to US",
+     "summary": "White House says tariff will take effect from Friday and double to 30 percent in January 2028.",
+     "why": "",
+     "section": "world"
+    },
+    {
+     "title": "White House plans tariffs hike on Canadian automobiles, parts to 35%",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQc1VjdXdtN2NneU5iMzBWdDhUbHJCV1A0LVNMdG1od3NyUlQ0aFpQZlNEaG1VeTZjVmxaUnI3ZGJLQm5UMzFMamNlUVMwVHR6eFRZOFBKaTNxS1hZcEhFMGJWemNHRWJsVjZJQV9hY3YtUHhCQ3RKaGstTEtCZHhIc3FES0tSa2JBMEJxYnpaUG85TGZFaWhDRGNreGdRU0xSMGJTeU1MaGQ0UQ?oc=5",
+     "source": "CBC",
+     "published": 1798766325,
+     "also_in": [
+      "TRT World",
+      "Free Malaysia Today"
+     ],
+     "original_title": "White House plans tariffs hike on Canadian automobiles, parts to 35%",
+     "summary": "",
+     "why": "",
+     "section": "world"
+    },
+    {
+     "title": "XI SAYS ‘HISTORIC’ CHINA-US-RUSSIA SUMMIT BOOSTED GLOBAL STABILITY | The Daily Guardian - newspaper",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZUhWQkR3NGpDNUc0T1BvbWdWbGRCZTJSRVM4M1J5RTAzUTVRMFg1U1gxQVRINEtUbjFGaXdPaGx5S1JxYmlxMmJXbTJDZkl1TmlRQzdkbEFwWHlvd1hfQTZrT0RQUEtnR1Z0MEhUMmhiZFVQaTNBd1VNSEMxN3M3eXM3eG45b2tUakVxSHlLV0dwaGhZOUM3YXpQeFpVZUtKZGtVUFJIQ0Vzd1FrcVRoSkpVNFhLZUV6cnloTmFLbFo?oc=5",
+     "source": "Magzter",
+     "published": 1798756447,
+     "also_in": [],
+     "original_title": "XI SAYS ‘HISTORIC’ CHINA-US-RUSSIA SUMMIT BOOSTED GLOBAL STABILITY | The Daily Guardian - newspaper",
+     "summary": "",
+     "why": "",
+     "section": "world"
+    }
+   ],
+   "links": [],
+   "empty": "No big world story passed the filter today.",
+   "sources_ok": 5,
+   "sources_total": 6
+  },
+  {
+   "id": "tech",
+   "title": "Big technology",
+   "items": [
+    {
+     "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+     "source": "BleepingComputer",
+     "published": 1798733651,
+     "also_in": [],
+     "original_title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+     "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
+     "why": "",
+     "section": "tech"
+    },
+    {
+     "title": "Five Dem governors call for AI regulation",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAwMnl2Zmd3OUVsUV93bWxLai1oUi0zdWRkeHdBeXBOQnhtR3BBSlUzZHZ2VDNuXzJqYUNUb0lSdkxhWnRxU0JId2JCbUVhTXhkeDJtVERIVFdlMmc?oc=5",
+     "source": "Fox Business",
+     "published": 1798730934,
+     "also_in": [
+      "NPR",
+      "The Business Journals"
+     ],
+     "original_title": "Five Dem governors call for AI regulation",
+     "summary": "",
+     "why": "",
+     "section": "tech"
+    },
+    {
+     "title": "Superintelligence, 100K+ humanoid robots, and cyberattacks: 15 AI predictions for 2027 from Microsoft’s Suleyman",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOV0pGU2ZRM05WR2VyNEhaREZEQWNWY1p3VlUzNWMwMXZxaGxQY2pXVEFkOVhTYWRiUk9iME1qT3I3eXQ5N0gycjF1aVJFNVdwRjNLd08yWkJEWWxqSmt3TGlaZ1RtcUZtRmRWek52alMyZ19NLV9XSi1QcFRySkxEdS1QV0R3UmVNcENxdDBmQTlqME0?oc=5",
+     "source": "Seeking Alpha",
+     "published": 1798626501,
+     "also_in": [
+      "Yahoo Tech"
+     ],
+     "original_title": "Superintelligence, 100K+ humanoid robots, and cyberattacks: 15 AI predictions for 2027 from Microsoft’s Suleyman",
+     "summary": "",
+     "why": "",
+     "section": "tech"
+    },
+    {
+     "title": "10 Technology Trends To Watch In 2027: IBM's Big Predictions On AI, Robotics And Quantum Computing",
+     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPbmk2dFdvaEFqSmE2UUt2TExsNlZsaGY5VmxJa0dPTGV2NFRwMHFtSmFEWU9CV2F6YVdTUmczSzdPdG5aN1B3VUFaRjhGY1Nqc2tfR1prZnkxUlJPU19RNkpvclVSZmlOcjZFY0JQYjZqTXlXekUwS0tORkRkWE11cS13bHRpcFA5TW9uVHdCdmlGamgzUmNLTUNJaTVrMWJqSEI4WEhZRG43T19MeFhzVUZWZXgzT0JmT2RtQXFxYWVQclZDNERpbjhNTlVsdlQ5Zm1R0gHYAUFVX3lxTE9VeG5ZWEdKYTc0MFl3aFpDZXJCNXBtbGJMSXViNW1PUktXVzllU2VFem1MR1RpSHhUczctWHBhNWVIYkNQY0RsS2hLWXptcjdTLUdjUWpBeHIyenNqd19rSm50Rmlob09iV3NTYVc1T0RROWRPLUlfc1pieU5WdWhIczFjQVExMG9qekJDX1VYZVY2MUNRM0laWnYySmtTeDFwNldraEEwQXNEWExjZkhPdGtwUzdmeC1fM0I2X0t1YXlYaFVTNzBZTjljbmhkQUFweG1yTlNqWg?oc=5",
+     "source": "News18",
+     "published": 1798723717,
+     "also_in": [],
+     "original_title": "10 Technology Trends To Watch In 2027: IBM's Big Predictions On AI, Robotics And Quantum Computing",
+     "summary": "",
+     "why": "",
+     "section": "tech"
+    }
+   ],
+   "links": [],
+   "empty": "No big technology story passed the filter today.",
+   "sources_ok": 10,
+   "sources_total": 11
+  },
+  {
+   "id": "vietnam",
+   "title": "Vietnam: rules for foreigners",
+   "items": [
+    {
+     "title": "Cost of Moving to Vietnam in 2027: E-Visa Fees, 90-Day Cycles and a First-Year Budget",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5oSmROd1RISF9BT1BGVmpFTWU1LWd2MmlSMnFGLVNQaFNMUXhzM2JlQVZxN3VNM29xWGF4aHM5WFB4SkczLXBsSjJyYXM4Wnh2WnlIMjdUU19ndFhQYjU2S2ZmMlZwd191S3ZhazJVTUt1Zmk5?oc=5",
+     "source": "stupidDOPE",
+     "published": 1798690318,
+     "also_in": [],
+     "original_title": "Cost of Moving to Vietnam in 2027: E-Visa Fees, 90-Day Cycles and a First-Year Budget",
+     "summary": "",
+     "why": "",
+     "section": "vietnam"
+    },
+    {
+     "title": "Bangkok airport ordered to ease immigration congestion during year-end travel season",
+     "url": "https://e.vnexpress.net/news/travel/places/bangkok-airport-ordered-to-ease-immigration-congestion-during-year-end-travel-season-5160868.html",
+     "source": "VnExpress English",
+     "published": 1798426676,
+     "also_in": [],
+     "original_title": "Bangkok airport ordered to ease immigration congestion during year-end travel season",
+     "summary": "Thailand has ordered additional staff at Bangkok's Suvarnabhumi Airport to ease immigration congestion and prevent long queues during the peak travel season.",
+     "why": "",
+     "section": "vietnam"
+    },
+    {
+     "title": "Passport Index 2026 : Most Powerful Passports and New Visa Restrictions — Impact on Your Travels",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBIZ0xQY29mdUdwOEh3TmlLbkUyb3g4NGJlZ0xUdEJiZ0NRSFNIdXBLZlFBOS1qRktVUGdrWmtobWh0QnVDUWVXT0dpd2JHYW9hUFF2dDVB?oc=5",
+     "source": "Pixidia",
+     "published": 1798358400,
+     "also_in": [],
+     "original_title": "Passport Index 2026 : Most Powerful Passports and New Visa Restrictions — Impact on Your Travels",
+     "summary": "",
+     "why": "",
+     "section": "vietnam"
+    }
+   ],
+   "links": [
+    {
+     "name": "Vietnam e-visa (official)",
+     "url": "https://evisa.gov.vn"
+    },
+    {
+     "name": "Vietnam immigration (official)",
+     "url": "https://immigration.gov.vn"
+    }
+   ],
+   "empty": "No new rule for foreigners passed the filter. Check the official pages below before any visa step.",
+   "sources_ok": 5,
+   "sources_total": 6
+  },
+  {
+   "id": "india",
+   "title": "India: big news",
+   "items": [
+    {
+     "title": "Class of 2026: How the Supreme Court Collegium fared under CJI Surya Kant",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQY2NKWGM1cmVnXzJFcy1rdkFyOWxubE9uSWZ5OG95OXNJSC1QM3hvRVBTVkZSNEpZbDJIRlJiX3U0aFd5bnp2eHp0amRxX0ZvNkJ0YlRwT1R5eVdnaXFtUFNQeEw5Qy1qekc0bmdnODlFMmNUSWQzRkprbW9jTFRJbFVHUjVjcGwycUNKc245WFFPa2dCaERtMFB2aTdtQ2ptRDYtVkszVDhzaDdG0gG6AUFVX3lxTFBVS3JvS3NiZi1kbGFIN3lLTHgyd1hXUWxEWUxvNjNsckxmV1N1Yk4yZUZ6cUxVaEg5eE5TbFFFNG9RUk5VMVFGSUJkRWxFMk5xcG52S2pvaVhYNjhNZFc1ZkRLYUd1a2Vtd2RhOS1pZm43YjJKZm5ZOVdDNDc5X09CR3p2ZFQ4ZjQ1b29JOW9VQUhUemxadXluV01RaE03SXViWVljQUIxeFU3ZEl1YlZSZFNwWldoLUpBdw?oc=5",
+     "source": "Bar and Bench",
+     "published": 1798768546,
+     "also_in": [
+      "India Legal",
+      "Frontline Magazine"
+     ],
+     "original_title": "Class of 2026: How the Supreme Court Collegium fared under CJI Surya Kant",
+     "summary": "",
+     "why": "",
+     "section": "india"
+    },
+    {
+     "title": "South Korea Visa Rules Cut Indian Visa Paperwork",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOREotRkxfbHRxRHJzX0F2N0dpNlZxYkd4TFU1NFZVVU9ldzZSNHNmS25McllNbkNoX0lBSHh4Y0h0YmpmZDFzZUJab2RTTmg1a1FSRFZpSk1MSmk0YkZSSUxjMnRkOVlZeWxJak4xU2d1enpDanFBLVlUVW9DbS04VmpRVkxBdlZ4ZXdYV0hzV2I?oc=5",
+     "source": "JournalArta",
+     "published": 1798704425,
+     "also_in": [
+      "MenaFN"
+     ],
+     "original_title": "South Korea Visa Rules Cut Indian Visa Paperwork",
+     "summary": "",
+     "why": "",
+     "section": "india"
+    },
+    {
+     "title": "India, Pakistan to swap nuclear info today: Inside the 36-yr old tradition",
+     "url": "https://timesofindia.indiatimes.com/india/india-pakistan-to-swap-nuclear-info-today-inside-the-36-yr-old-tradition/articleshow/137214261.cms",
+     "source": "Times of India",
+     "published": 1798770966,
+     "also_in": [],
+     "original_title": "India, Pakistan to swap nuclear info today: Inside the 36-yr old tradition",
+     "summary": "",
+     "why": "",
+     "section": "india"
+    }
+   ],
+   "links": [
+    {
+     "name": "Indian Embassy, Hanoi (official)",
+     "url": "https://www.indembassyhanoi.gov.in"
+    }
+   ],
+   "empty": "No big India story passed the filter today.",
+   "sources_ok": 5,
+   "sources_total": 6
+  }
+ ],
+ "speak": {
+  "lesson": {
+   "number": 27,
+   "total": 28,
+   "skill": "Tell a short story",
+   "rule": "Use the past tense all the way: what happened, what you did, what changed.",
+   "wrong": "Yesterday I go there and he tell me.",
+   "right": "Yesterday I went there and he told me.",
+   "leader": "We had one week, two engineers and a broken system. This is what we did.",
+   "leader_tip": "Start with the difficult moment, not the background.",
+   "task": "Tell a 90-second story about a hard moment at work.",
+   "starters": [
+    "We had...",
+    "Then...",
+    "In the end,..."
+   ]
+  },
+  "weekly_review": false,
+  "check": [
+   {
+    "wrong": "Actually there is some small issue happened.",
+    "right": "There is a problem, and we have a plan.",
+    "rule": "Say the news, the impact and the plan. In that order."
+   },
+   {
+    "wrong": "We should must to fix it.",
+    "right": "We have to fix it.",
+    "rule": "Must or have to = necessary. Should = good idea."
+   },
+   {
+    "wrong": "What you think about this?",
+    "right": "What do you think about this?",
+    "rule": "Question word + do, does or is + person + verb."
+   }
+  ]
+ },
+ "stats": {
+  "feeds_ok": 24,
+  "feeds_total": 28,
+  "items_seen": 723,
+  "shown": 14
+ }
+}
