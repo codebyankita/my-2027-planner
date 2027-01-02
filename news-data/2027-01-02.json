@@ -1,0 +1,275 @@
+{
+ "date": "2027-01-02",
+ "generated_at": "2027-01-02T09:42+07:00",
+ "mode": "headlines",
+ "sections": [
+  {
+   "id": "world",
+   "title": "World politics",
+   "items": [
+    {
+     "title": "Trump Auto-Tariff Increase Tees Up More Talks With Canada",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMnpwNjhDbnRUWFZIc2VfQzFaN09laVFvQTZudGRnN2ZXamFvUG5LQnh1OGtGd0FuckxjYWFhMGRPOVpiaGdTM05tYjdocHFodVUtMTkxUFZEMHJIZ3ZUV2FSLVdSMzc5ZTY3akJXZHBDS1hob1Vxc01pVTZYdmNjb0daY1ZRYXRlTF8zM21qc1Y?oc=5",
+     "source": "WSJ",
+     "published": 1798847940,
+     "also_in": [
+      "PBS",
+      "Awani International",
+      "BBC News",
+      "BBC"
+     ],
+     "original_title": "Trump Auto-Tariff Increase Tees Up More Talks With Canada",
+     "summary": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
+     "why": "",
+     "section": "world"
+    },
+    {
+     "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQZFlGenhzS0taT25HMl9yeDJxT1U0RjRhemF1RHdtbi1yQlptX1FUOGQ1N0JCSEF5QTVsSXBGa2g3dFUzRkxZMDlaRzN3NGNSZnlWa19ScHlTU3NmeTUtWVBGc1FVNmVPNW1NNFRUamJPRVhXSnBiQmtDMFdmUk56Z1BlZWRTTHJ2NkVVMFhuX2xDeVFXcWRXbkFidGxoRUd3blZBaS1nRDFXNF9SQ0gxTS1fWXA1alAtZTF6UzhBTmpqeVZv?oc=5",
+     "source": "PBS",
+     "published": 1798823755,
+     "also_in": [
+      "TRT World",
+      "Audacy"
+     ],
+     "original_title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+     "summary": "",
+     "why": "",
+     "section": "world"
+    },
+    {
+     "title": "Iran fires missiles at Israel in retaliation to US-Israeli strikes",
+     "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iran-fires-missiles-at-israel-in-retaliation-to-us-israeli-strikes?traffic_source=rss",
+     "source": "Al Jazeera – Breaking News, World News a",
+     "published": 1798853348,
+     "also_in": [],
+     "original_title": "Iran fires missiles at Israel in retaliation to US-Israeli strikes",
+     "summary": "Iran has fired missiles towards Israel as US-Israeli strikes resume on Iran.",
+     "why": "",
+     "section": "world"
+    },
+    {
+     "title": "Iran war live: US, Israel launch air strikes as blasts rock Iran",
+     "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?traffic_source=rss",
+     "source": "Al Jazeera – Breaking News, World News a",
+     "published": 1798848000,
+     "also_in": [],
+     "original_title": "Iran war live: US, Israel launch air strikes as blasts rock Iran",
+     "summary": "The US and Israel launch air strikes on Iran as explosions rock cities across the country, including Tehran.",
+     "why": "",
+     "section": "world"
+    }
+   ],
+   "links": [],
+   "empty": "No big world story passed the filter today.",
+   "sources_ok": 5,
+   "sources_total": 6
+  },
+  {
+   "id": "tech",
+   "title": "Big technology",
+   "items": [
+    {
+     "title": "Italy's INNOVATECH to Debut LUCE ROBOTICS Line With Robot Dog and AI Concierge at CES 2027",
+     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOWGctMTNUVVp3OGo4NFZWR0xiVGlFRmhJZ2Z5M3J4S3RmdndKdjRXeHFFMWl2UWI2cUNsT3VqVU5JQ2xsWlJrVEJlLUZVM2FVSzk1eFNMaFlrN1NDSFk1U3FtN2hDbDNPbDlqQXk4Z0xxcXUtTDcxeVZlSFkxMEh0cDdQTndNUVVfZW9iMFZfVHNoVG5nN2JXUUFMTFZQOThvamszZ094NVl2VmxDN0s0bVNzT0tNZHNNQkk0UGk5NzlPZjJiQ29rakQ4bEhzUHN1aVNTRl9DTi1qaW8?oc=5",
+     "source": "Kitsap Sun",
+     "published": 1798814406,
+     "also_in": [
+      "Embedded Computing Design"
+     ],
+     "original_title": "Italy's INNOVATECH to Debut LUCE ROBOTICS Line With Robot Dog and AI Concierge at CES 2027",
+     "summary": "",
+     "why": "",
+     "section": "tech"
+    },
+    {
+     "title": "China calls for strict controls on AI to curb 'extreme risks' in new draft law",
+     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOZmp3LWN3dl9yc0xrQjh5dWQxNWJDNkJJU0U1VXE4TjNSRHZEalNUbzBZZ2g2ZjNhbDktcVlRWEpBNlFkQmJXeG9SNmludmhHTlhpMEMtVWFGM1lZZU9jZ0U2aGRLZUd1Z0FQYVBfM1V5UTlOZEJ3QTVJLXI5ZGFpcFFGaXVjdXRYdFN4NmNJZktJdFdwTTZSZXE5UDN2UFo1RnZRNnFvNWpyaDE5R04xNEFaeTB4OFlPQUlLREtXamQtRnpUWE5yVHEzcl96ak1vVW9FMlBxa1pLM09sNzNQcnJ30gHnAUFVX3lxTFBLVGlIRW9qWkZCLU9wTGFQLVlzTTBPUkZIZDlEMHV5cERTRS1XdW9WNWJUMVdyUXU5NGNoZFZvSVlyRnJKUWF6UVNrQjEzUXAtVUlKcnI1dUR1ZFpPYk5kZW03U21vbW1ZcWVRR2lTMEJNWEFlUlA0dDRxMlJ6U2xqc1hjYTJmemdEX2NKZHhZTFVwcXBuZ19naHNUSW5Ba3VJZUtZZFVIdVNFX21FMElENUZKWlAtVGFkYXNoWW9pT2lodTNKUjRVOUE0elQ2WTMtbEE2MmJuV2xsMGgyZm40dXFiVmFPdw?oc=5",
+     "source": "ETLegalWorld",
+     "published": 1798821537,
+     "also_in": [
+      "KarloBag.eu"
+     ],
+     "original_title": "China calls for strict controls on AI to curb 'extreme risks' in new draft law",
+     "summary": "",
+     "why": "",
+     "section": "tech"
+    },
+    {
+     "title": "Risk-Based AI Regulation: Why Different AI Systems May Need Different Rules",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUU5aOS1FbnVrWm1TS1hyX2tvNVpmYTVMaGgzREJKXzhoN1BZd3pWQmlBTWtCTE1TTmFPUkhMMjBZSkhDYVJEeG9qdFJSRTRmUFpjMU1XZ280clJTbjg1dTVnaXM1TENTTzNYZVF2ak9xUm1hX0dnQ2ltRlFlSUJvVVVmNlIyU1JwMzUxNERtRHUxQllWY1JVS3U0OWYxeERXcGczV2NhcjY?oc=5",
+     "source": "DD India",
+     "published": 1798784983,
+     "also_in": [
+      "Deccan Herald"
+     ],
+     "original_title": "Risk-Based AI Regulation: Why Different AI Systems May Need Different Rules",
+     "summary": "",
+     "why": "",
+     "section": "tech"
+    },
+    {
+     "title": "Tesla Accused of Passing Off Humans in Robot Costumes as Its Optimus Humanoid Robots",
+     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNWS0xQU55TlRCMjV2VVRrMS1pLVktMjljWVlEdC15ZkR4VGRHU3RudWZoQzctbjFKYTM4ek16Z1ZzZkoxMVJmY0VMWXNYTVJndzJvbmgzR1NfNTFBY0RRSE1lSDlMVmhIS0NFWm5XOHNPUXpUT1lLX29WSE5sVFdWRlNCR010eHFhMDAtXzZjN3otMTJrQUIyX1RWOEJwYWl6cXZ3anBoOXNmbmVLX19HVTdQVHRIc19tZmo5S1c3OUg4NzYxTEhHVXRZUWVFSHRiRTYxQW00b2ZNOWFvNVJTZGVB?oc=5",
+     "source": "NewsBreak: Local News & Alerts",
+     "published": 1798830428,
+     "also_in": [],
+     "original_title": "Tesla Accused of Passing Off Humans in Robot Costumes as Its Optimus Humanoid Robots",
+     "summary": "",
+     "why": "",
+     "section": "tech"
+    }
+   ],
+   "links": [],
+   "empty": "No big technology story passed the filter today.",
+   "sources_ok": 10,
+   "sources_total": 11
+  },
+  {
+   "id": "vietnam",
+   "title": "Vietnam: rules for foreigners",
+   "items": [
+    {
+     "title": "Vietnam Mentions List of 42 Border Gates Foreigners With E-Visa Must Use to Enter and Exit",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSVI2MWhXWXNwSVFlRnhKZW5RNnliRmlqTkVzVG1jNFBySjRlV005cUwxQTFJY25ScEktT0hSX0IzaEd3TllxX0p1ZC1ibDlBOElSdHM4WjA3S25uanZjZzdhZzdKY0hzX0hfZjR6SE8wVjhOdzhTZVBTbzR1c2tyaURWTVhTVzNNOGpqd1Y5Z25OQQ?oc=5",
+     "source": "Legit.ng",
+     "published": 1798812775,
+     "also_in": [],
+     "original_title": "Vietnam Mentions List of 42 Border Gates Foreigners With E-Visa Must Use to Enter and Exit",
+     "summary": "",
+     "why": "",
+     "section": "vietnam"
+    },
+    {
+     "title": "Losing work permits in Vietnam: How long will a replacement be valid?",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQWlpSWVAxanY5NVAxR2ZiTjdFN1A0OERsa1lXeTR3d2pOSEhGc1RadWgtNFVnVFp0QkphMDU4TGlGNUZrOEx3M0NEV091S1ZfMHQtbzI4NlRhT3BndnZmQlFtY1MzR3pxRHhRS054RHkyX2k5NHd3TzdUelg0MWRYUFhmOEVqcUlNMEE5b2VLX0dvZUNqU29lSWl3aXo2X3lFdUtrR2ptUXZxejR3azJYMkdBaHg?oc=5",
+     "source": "Tuoi Tre News | The News Gateway to Vietnam",
+     "published": 1798798560,
+     "also_in": [],
+     "original_title": "Losing work permits in Vietnam: How long will a replacement be valid?",
+     "summary": "",
+     "why": "",
+     "section": "vietnam"
+    },
+    {
+     "title": "Foreigners welcome in Vietnam but urged to respect its laws: Immigration Department",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQd0Mxem1WSmF5M3Axc2JsSHQyYnR6Y2M2TWxXQVFVdFFzVFY3VXM3S3p5VVU5dFcxbnRfM3lvNjZ0MGRlbXBLVGVZNnNGWVJqdGRsUTV3YmZqbUFUTV9rOHQ2NFlVY05hQTFvWTJUSjduVlJzMU5sVVJXcEZyUzdwWGR1YlZYdVJsVTZjNFBBTlZ5cWpQRmNMY3B5bDFEdTEtNFYxSGo4SXNBTDhDTFI2RFU1YmVCWXpsQUsteHFlaTUtSDhRYm1CMg?oc=5",
+     "source": "Tuoi Tre News | The News Gateway to Vietnam",
+     "published": 1798708020,
+     "also_in": [],
+     "original_title": "Foreigners welcome in Vietnam but urged to respect its laws: Immigration Department",
+     "summary": "",
+     "why": "",
+     "section": "vietnam"
+    }
+   ],
+   "links": [
+    {
+     "name": "Vietnam e-visa (official)",
+     "url": "https://evisa.gov.vn"
+    },
+    {
+     "name": "Vietnam immigration (official)",
+     "url": "https://immigration.gov.vn"
+    }
+   ],
+   "empty": "No new rule for foreigners passed the filter. Check the official pages below before any visa step.",
+   "sources_ok": 6,
+   "sources_total": 6
+  },
+  {
+   "id": "india",
+   "title": "India: big news",
+   "items": [
+    {
+     "title": "Delimitation panel may hold its first meeting in February, former Supreme Court judge Sharma to lead | India News",
+     "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPM1JZbXlYU29Eci13dlhCclhOcENWQTRmSkFKLWdYaVNQY2JyQmltQUtfdHBvZlAxQ2dYdDg3WUg4cFRSdDRMWkpBMHEtbmMyVjRta1lYWGxHX3I0bmtrVDM0aDdhRnVzYU1tSG1LOHdkRExtNThGOHRIcW1wN0dRYjRrcGNSWlczUnpkLUlfNkhqNUpXdW9ZNlh4elFnMTdNc19jOEVnclZDaFhyUk42VlNHc1BVb2VoSzdjWklPeTcyZk5LTUJsWndRRm5sV3oxVEJqUFBNU0RhLUxlSi04dVVOOEt3VUt3aVR3Q2hFWFRzczh0?oc=5",
+     "source": "Hindustan Times",
+     "published": 1798775765,
+     "also_in": [
+      "The Tribune",
+      "Firstpost",
+      "Open Magazine"
+     ],
+     "original_title": "Delimitation panel may hold its first meeting in February, former Supreme Court judge Sharma to lead | India News",
+     "summary": "",
+     "why": "",
+     "section": "india"
+    },
+    {
+     "title": "Sales Tax: Purchase Tax on Exempt Goods Ruled by Supreme Court",
+     "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOWWxlQmVPOVJlS1lCZFptS1BVdk9nWFh6SXI3WFZXeGlTcl83QzBSZDBlZWwwSnFCc2xZZjZ0SVczc1hDZllJbUkzQlVMNFM3cTdjWDlWSnpwd0hnUEZNRFRtc1REZXMyQ2hjeFNkNWdUYmFoMGNSRnBvVHNwZzEyUlJrNWZBNHozMWlPZlh2ZzBoSWZIM09xQUQxZjVJeDBJT0R1ZU1KRlpzLXMza2pac1U1WW54WlFSRDVtT2xxTHA2bS13aFRqMWFfbkZCRzlrZlNqSTl1SlZubDJRZDFmay1JUmVYWlRueThVUl9LUDlNdVNTNV9UcDRNeXRibVZvM0pPWThtemV1WmFBNVRRZ2pB?oc=5",
+     "source": "CAclubindia",
+     "published": 1798853400,
+     "also_in": [],
+     "original_title": "Sales Tax: Purchase Tax on Exempt Goods Ruled by Supreme Court",
+     "summary": "",
+     "why": "",
+     "section": "india"
+    },
+    {
+     "title": "Insurance Tax & Bad Debts: Supreme Court Ruling",
+     "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNUndPSWwybV9MRU1mb2Nfb1F6LS1EMUpwU0g2VUd3RmlBLUhSVXR4WFRpa19QN2tZeTh0TjdwZDdseGRfLU9adUczWUFsRW42NmFzcmxHZERRS1RYSTlmWFJHTG9zVDE3aXB6U1JNcFFkWTBCamdnRVA1a3lHaFdyalV5QnhJU2diTTZxVXd3amZhNElNMVBPX2tLaTZHdGRLdFJoZFJ0SWFtbmtyZXRpdTZkS0d5TnRETlVjUmZ6bG9Bc2RCUzloenNaNGI1TmFZaEYzdGhKYmlPUTFyVnlKZkFxR3Ixbkl5N0Z5d09oWUk3Q21PYVoxV1FvQ1dib2s?oc=5",
+     "source": "CAclubindia",
+     "published": 1798839060,
+     "also_in": [],
+     "original_title": "Insurance Tax & Bad Debts: Supreme Court Ruling",
+     "summary": "",
+     "why": "",
+     "section": "india"
+    }
+   ],
+   "links": [
+    {
+     "name": "Indian Embassy, Hanoi (official)",
+     "url": "https://www.indembassyhanoi.gov.in"
+    }
+   ],
+   "empty": "No big India story passed the filter today.",
+   "sources_ok": 5,
+   "sources_total": 6
+  }
+ ],
+ "speak": {
+  "lesson": {
+   "number": 28,
+   "total": 28,
+   "skill": "End with a clear next step",
+   "rule": "Finish with who, what and when.",
+   "wrong": "So yeah, that's it from my side.",
+   "right": "To close, here is the next step.",
+   "leader": "To close: I'll send the plan today, and we'll decide on Monday.",
+   "leader_tip": "People remember your last sentence.",
+   "task": "Close a meeting in 30 seconds.",
+   "starters": [
+    "To close,...",
+    "I'll...",
+    "We'll decide..."
+   ]
+  },
+  "weekly_review": false,
+  "check": [
+   {
+    "wrong": "Yesterday I go there and he tell me.",
+    "right": "Yesterday I went there and he told me.",
+    "rule": "Use the past tense all the way: what happened, what you did, what changed."
+   },
+   {
+    "wrong": "Actually there is some small issue happened.",
+    "right": "There is a problem, and we have a plan.",
+    "rule": "Say the news, the impact and the plan. In that order."
+   },
+   {
+    "wrong": "I am very interesting in your work.",
+    "right": "I am very interested in your work.",
+    "rule": "Interested = how you feel. Interesting = the thing."
+   }
+  ]
+ },
+ "stats": {
+  "feeds_ok": 25,
+  "feeds_total": 28,
+  "items_seen": 744,
+  "shown": 14
+ }
+}
